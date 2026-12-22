@@ -1,0 +1,28 @@
+name: Propose an amendment
+description: Report ambiguity, supply a counterexample or propose replacement wording.
+title: "Amend KOS 1.0-draft.1 - "
+body:
+  - type: markdown
+    attributes:
+      value: "Public submission. Do not include real case records, personal details or confidential information."
+  - type: input
+    id: scope
+    attributes:
+      label: Edition and requirement or chapter
+      placeholder: "1.0-draft.1, KOS-K5.04"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What could go wrong under the current wording?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Suggested change and test case
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: Relevant evidence and material interests

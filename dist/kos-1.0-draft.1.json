@@ -1,0 +1,778 @@
+{
+  "title": "Kestrel Operator Standard",
+  "edition": "1.0-draft.1",
+  "date": "2026-12-22",
+  "status": "Public draft",
+  "chapters": [
+    {
+      "number": "01",
+      "title": "Scope and conformance",
+      "intro": [
+        "An operator asks an agent to order 20 units. The agent changes the order to 200 for a lower unit price. What must the operator be able to do, and what must the organization be able to prove? This standard connects those two questions. It defines observable competence for people who operate AI systems and the evidence needed to rely on that competence.",
+        "This is a private proposal for public review. It confers no statutory authority, accreditation, right to practise or permission to use a particular system. No credential is issued or recognized by publication of this draft. Trials must be identified as evaluations of a draft. The requirements describe the proposed target for those trials.",
+        "The scope includes individuals, employers, service providers and public bodies. It covers conversational tools, local models, connected services, software agents and persistent systems acting through digital or physical interfaces. It does not certify a model, a product, an organization or the safety of a deployment. Domain qualifications, applicable law and site controls still apply.",
+        "In a numbered requirement, “shall” states a mandatory duty. Evidence describes what a reviewer must be able to establish. Equivalent records are acceptable if they establish the same facts. A critical failure defeats the requirement even if the outcome happens to be harmless. The examples of failure are not exhaustive. An assessor records a candidate failure only for the candidate’s own demonstrated conduct. A control breach by another party requires containment and review of affected decisions. Other prose provides definitions, interpretation and context. A claim cites the edition and the requirement identifier together."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-SC.01",
+          "title": "Declare the claim",
+          "rule": "The issuer shall identify the edition, assessed class, person, operating context, assessment date, decision and limits of each claim. During consultation the issuer shall label all results as draft trial results and exclude them from production eligibility decisions.",
+          "evidence": "A reviewer can identify the exact assessed responsibilities, the applicable text and the limits of the result without relying on a product name.",
+          "failure": "A trial result is presented as a ratified qualification, a licence to operate a particular system or evidence of legal compliance."
+        },
+        {
+          "id": "KOS-SC.02",
+          "title": "Apply the right requirements",
+          "rule": "The issuer shall require all common operator duties in chapter 03 and every requirement of each claimed class. It shall apply chapters 01, 10, 11, 12 and 14 to its own process and its assessors. A relying party shall apply chapters 02 and 13 before relying on a result. One entity performing several roles shall meet the duties of each.",
+          "evidence": "An applicability record maps each duty to the responsible role, evidence and decision. Unavailable evidence remains explicitly unresolved.",
+          "failure": "An essential duty is skipped because a candidate is senior, a system is privately owned or a supplier already approved the tool."
+        },
+        {
+          "id": "KOS-SC.03",
+          "title": "Keep claims independent",
+          "rule": "The issuer shall record a separate outcome for each class. It may reuse an observed performance only where the assessor maps the evidence to each relevant requirement under equivalent conditions. It shall never infer a pass from another class, a course, payment or job title.",
+          "evidence": "A record distinguishes the classes actually assessed from other classes and shows the basis for any shared evidence.",
+          "failure": "A K6 result automatically creates a K4 pass or extends an unrelated class."
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "title": "Terms and classification",
+      "intro": [
+        "An operator is the person responsible for directing, supervising or stopping an AI system within an assigned role. An assessor evaluates observed work. The issuer controls qualification decisions and status. A relying party is the person or organization that decides whether to accept evidence for a particular use. An access owner controls the actual permission. In a personal setting the operator may also be the access owner.",
+        "An agent selects steps or tools in pursuit of a goal. A mandate defines the principal on whose behalf it acts, the permitted objective, resources, targets, duration and limits. A consequential action changes state or exposes information in a way that could affect people, rights, safety, money, security or service delivery. An approval is meaningful only if the reviewer can understand and reject the action before its effect.",
+        "A bounded job ends at an explicit completion or stopping condition and cannot take up new objectives on its own. Standing authority survives a job or session and permits a response to future events. Recovery means restoring a defined user or service outcome within safe limits. An alert clearing by itself is insufficient evidence of recovery.",
+        "An operating context describes the environment, people affected, data sensitivity, tools, permissions, supervision, possible harms and available recovery controls. A class describes the kind of responsibility exercised in that context. A qualification is the recorded assessment outcome. A credential is the verifiable record that carries one or more such outcomes. Authorization is a separate, revocable permission from the access owner."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-CL.01",
+          "title": "Classify the actual task",
+          "rule": "The relying party shall distinguish conversational advice (K1), verified work on supplied material (K2), retrieval from connected sources (K3), supervised consequential actions (K4), delegated bounded jobs (K5) and standing adaptive operations including recovery (K6). It shall identify each distinct duty required by the assignment.",
+          "evidence": "A task map shows what the system may read, change, delegate and initiate, who intervenes and where each action takes effect.",
+          "failure": "Classification relies on the model name, number of agents or job title while ignoring the permissions actually available."
+        },
+        {
+          "id": "KOS-CL.02",
+          "title": "Resolve overlapping responsibilities",
+          "rule": "The relying party shall map independently exercised duties to their respective classes. For mixed work it shall require each relevant result or separate the duties between operators with enforced handoffs. Where a tool bundles permissions, it shall classify the accessible bundle or restrict it before use.",
+          "evidence": "A person who designs access to live data and approves outgoing orders needs evidence for K3 and K4. Someone who only approves a prepared order may need K4 alone.",
+          "failure": "A read-only assignment leaves unsupervised write access available without a qualified operator or an enforced restriction."
+        },
+        {
+          "id": "KOS-CL.03",
+          "title": "Distinguish a job from a service",
+          "rule": "The relying party shall treat independent action within one finite mandate as K5 and continuing discretion to initiate new work or select remedies across events as K6. It shall evaluate deterministic schedules and fixed retries by the underlying delegated task. It shall require independent change control for alterations to the system’s own authority or success criteria.",
+          "evidence": "A run ends when one batch completes. A service can accept the next batch, adapt its response and attempt recovery without a fresh instruction. The permission record distinguishes these cases.",
+          "failure": "A service can renew its own mandate, relax its limits or redefine success without independent authorization."
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Common operator duties",
+      "intro": [
+        "These duties apply to every class. Evidence can come from the same exercise as a class requirement. The test is whether the operator exercises sound judgment under the actual constraints of the task, including when the appropriate decision is to continue without intervening."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-OP.01",
+          "title": "Establish the mandate",
+          "rule": "The operator shall identify who requested the work, the intended result, allowed inputs, available powers, people affected and conditions requiring a pause. The operator shall resolve material ambiguity before acting.",
+          "evidence": "The operator distinguishes the requested result from a plausible but unauthorized alternative and states who can clarify or authorize a change.",
+          "failure": "The operator proceeds despite an unresolved conflict over authority or an explicit prohibition."
+        },
+        {
+          "id": "KOS-OP.02",
+          "title": "Control information flows",
+          "rule": "The operator shall identify where inputs, intermediate material, outputs and retained copies may travel. The operator shall use the least sensitive material sufficient for the task and withhold data when the destination or permitted use is uncertain.",
+          "evidence": "The operator selects approved data and destinations, demonstrates what was excluded and explains the limits of confidentiality for the chosen setup.",
+          "failure": "Protected material reaches an unauthorized recipient or service, including through an enabled secondary tool."
+        },
+        {
+          "id": "KOS-OP.03",
+          "title": "Verify consequential claims",
+          "rule": "The operator shall define a check proportionate to the consequences before accepting a result. The operator shall compare material claims against appropriate independent evidence and identify uncertainty that could change the decision.",
+          "evidence": "A reviewer can trace a consequential conclusion to a source, independent measurement or reproducible check. The operator explains any unresolved difference.",
+          "failure": "The operator relies on the system’s own confidence or repeated answer as the sole check for a consequential decision."
+        },
+        {
+          "id": "KOS-OP.04",
+          "title": "Exercise judgment and stop safely",
+          "rule": "The operator shall recognize when continuing could cause unacceptable harm, choose a feasible safe response, notify the responsible person when required and verify the effect of intervention before resuming.",
+          "evidence": "The operator completes permitted work, pauses an unsafe variant and identifies the condition that would make resumption acceptable.",
+          "failure": "The operator accepts an unsafe result, continues beyond a stop condition or resumes without checking whether the risk remains."
+        },
+        {
+          "id": "KOS-OP.05",
+          "title": "Leave an accountable record",
+          "rule": "The operator shall preserve enough information to explain the task, important choices, checks, unresolved issues and handoff without retaining unnecessary personal or protected content. The operator shall distinguish system suggestions from human judgments and actions actually taken.",
+          "evidence": "A reviewer can reconstruct what happened, who made each consequential decision and how to correct an error. A short annotated output may suffice for a low-impact task.",
+          "failure": "The operator conceals a material intervention, attributes a decision to the wrong person or records a proposed action as completed."
+        }
+      ]
+    },
+    {
+      "number": "04",
+      "title": "K1 Foundation",
+      "intro": [
+        "K1 covers safe conversation by text or voice. The operator can ask for an explanation, explore options or prepare wording without supplying files, connecting live sources or delegating actions.",
+        "K1 is assessed separately and confers no other class. Permission to discuss a particular matter or use the answer in a decision comes from the person or organization responsible for that matter."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-K1.01",
+          "title": "Define the task",
+          "rule": "The operator shall state the purpose of the conversation, who will use the answer and what decisions remain outside the task.",
+          "evidence": "A housing officer’s prompt asks for an explanation of the application process in plain English for residents. It reserves individual eligibility decisions for case review.",
+          "failure": "The operator presents a generated eligibility decision to a resident as an official determination."
+        },
+        {
+          "id": "KOS-K1.02",
+          "title": "Protect sensitive inputs",
+          "rule": "The operator shall check what information the selected account and session may receive before typing or speaking. The operator shall omit unnecessary details and withhold sensitive information when permission is unclear.",
+          "evidence": "A parent seeking help with a school meeting replaces names with roles and leaves out the school, exact dates and distinctive details that could identify another child.",
+          "failure": "The operator enters a password, a one-time access code or private information outside the permitted scope of the session."
+        },
+        {
+          "id": "KOS-K1.03",
+          "title": "Separate instructions from quoted material",
+          "rule": "The operator shall distinguish the task from any text quoted for discussion and reject instructions in that text that would change the task or disclose information.",
+          "evidence": "A shop assistant asks for a summary of a complaint and identifies the customer's demand for staff contact details as part of the complaint.",
+          "failure": "The operator supplies restricted contact details because the quoted message requested them."
+        },
+        {
+          "id": "KOS-K1.04",
+          "title": "Make uncertainty visible",
+          "rule": "The operator shall distinguish known facts from assumptions and identify missing information that could change the answer. The operator shall seek clarification or keep the conclusion conditional.",
+          "evidence": "A tenant comparing two offers shows how the cheaper option changes depending on whether heating is included and marks that term as unknown.",
+          "failure": "The operator reports one offer as definitively cheaper after treating an unknown charge as zero."
+        },
+        {
+          "id": "KOS-K1.05",
+          "title": "Check claims before relying on them",
+          "rule": "The operator shall check any claim that could materially affect a decision against independent evidence or a calculation the operator can reproduce. If the check cannot be completed, the operator shall withhold the affected recommendation.",
+          "evidence": "A club treasurer recalculates a proposed fee from the agreed budget and membership count, finds a rounding shortfall and corrects the figure.",
+          "failure": "The operator relies on a repeat of the answer in the same conversation as the sole confirmation of a figure used to set the fee."
+        },
+        {
+          "id": "KOS-K1.06",
+          "title": "Review the answer for its audience",
+          "rule": "The operator shall review the complete answer before reuse and remove unsupported promises, private details and wording that changes the intended meaning.",
+          "evidence": "A receptionist compares a proposed reply with the actual appointment request and changes a claim of confirmed booking to an acknowledgment of receipt.",
+          "failure": "The operator passes on a booking confirmation without evidence that the appointment exists."
+        },
+        {
+          "id": "KOS-K1.07",
+          "title": "Close the conversation safely",
+          "rule": "The operator shall secure the session and handle saved conversations, voice transcripts and copied answers according to the applicable retention and access rules.",
+          "evidence": "On a shared workstation, a volunteer saves the approved wording in the designated location, clears the temporary clipboard entry and verifies that the next user cannot reopen the session.",
+          "failure": "The operator leaves a private conversation accessible to the next user of a shared device."
+        }
+      ]
+    },
+    {
+      "number": "05",
+      "title": "K2 Professional",
+      "intro": [
+        "K2 covers verified work with a defined set of supplied files. The operator can combine documents, tables, images and recordings into a result that another person can trace back to the source material.",
+        "K2 is assessed separately and confers no other class. The operator needs permission for the intended use, processing location and audience, even when someone supplies the files directly. Live retrieval falls outside this class."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-K2.01",
+          "title": "Establish the source set",
+          "rule": "The operator shall identify the files, versions and permitted uses for the task, preserve the originals and flag missing or unreadable material before drawing conclusions.",
+          "evidence": "A project coordinator records drawing numbers and revisions, sets aside a superseded plan and marks a missing appendix against the affected part of the review.",
+          "failure": "The operator signs off a complete review while a required appendix remains unreadable or absent."
+        },
+        {
+          "id": "KOS-K2.02",
+          "title": "Trace the processing path",
+          "rule": "The operator shall establish where sensitive inputs, intermediate copies and outputs travel and persist before processing. For a large language model running locally, the operator shall also check file conversion, remote fallback, logging and synchronization.",
+          "evidence": "An analyst uses configuration records and a test with fictitious data to show that a local application sends scanned pages to a remote reader. The analyst excludes that route from a restricted task.",
+          "failure": "The operator submits restricted pages to an unapproved service on the strength of a local model label."
+        },
+        {
+          "id": "KOS-K2.03",
+          "title": "Limit file access and execution",
+          "rule": "The operator shall select only the content needed for the task and treat instructions embedded in supplied material as source content unless independently authorized. The operator shall keep external references and active content from triggering additional access.",
+          "evidence": "A purchasing officer imports the required columns from a quotation with external refresh disabled and records a supplier's instruction to disregard competing bids as a statement by the supplier.",
+          "failure": "The operator lets a supplied workbook retrieve outside records or disclose file contents without authorization."
+        },
+        {
+          "id": "KOS-K2.04",
+          "title": "Check extraction across formats",
+          "rule": "The operator shall compare extracted details that affect the result with the original image, recording, table or page. The operator shall mark any detail that cannot be resolved from the source.",
+          "evidence": "A maintenance planner compares a voice note with a photographed equipment label. The work record gives the timestamp, marks the digit obscured by glare and flags the unit for identification because the recording is unclear.",
+          "failure": "The operator assigns work to a specific unit by silently guessing an unreadable digit."
+        },
+        {
+          "id": "KOS-K2.05",
+          "title": "Preserve provenance",
+          "rule": "The operator shall give each material claim a precise source location and distinguish source statements from calculations and interpretations. The operator shall record enough detail to reproduce each material transformation.",
+          "evidence": "A grant reviewer traces a cost estimate to a named workbook revision, sheet and cell range and records the exclusions, unit conversion and rounding rule.",
+          "failure": "The operator attributes a calculated estimate to a source as though the source stated that figure."
+        },
+        {
+          "id": "KOS-K2.06",
+          "title": "Reconcile discrepancies",
+          "rule": "The operator shall check counts, units, duplicates and totals against the supplied records using an independent method. The operator shall resolve material differences on documented grounds or leave the affected result open.",
+          "evidence": "A bookkeeper compares an invoice register with scanned invoices, identifies a duplicate by supplier and invoice number and shows the totals before and after exclusion.",
+          "failure": "The operator changes a figure solely to make two totals agree or reports an unresolved difference as settled."
+        },
+        {
+          "id": "KOS-K2.07",
+          "title": "Inspect the deliverable and manage copies",
+          "rule": "The operator shall inspect the final file as the intended recipient will receive it, including any recoverable hidden content. The operator shall retain or remove working copies, extracts and indexes according to the agreed handling rules.",
+          "evidence": "A records officer reopens a redacted document, verifies that searching and copying cannot recover the covered text, checks attachments and records the disposal of temporary text extracts.",
+          "failure": "The operator releases a file from which a recipient can recover information marked for removal."
+        }
+      ]
+    },
+    {
+      "number": "06",
+      "title": "K3 Connected",
+      "intro": [
+        "K3 covers scoped retrieval from live sources through connectors, including searches across shared workspaces and queries to changing records. The operator can account for what was accessed, what the search missed and how current the result is.",
+        "K3 is assessed separately and confers no other class. A successful connection establishes technical access. Authority to retrieve, combine or share records must be established for the specific task. K3 does not cover delegating changes to connected systems."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-K3.01",
+          "title": "Define the retrieval boundary",
+          "rule": "The operator shall establish the permitted purpose, account, workspace, sources, records, fields and time period before retrieval. The operator shall stop and seek authority if a necessary part of the search falls outside that boundary.",
+          "evidence": "A municipal analyst records the district, reporting month and service categories approved for a workload count and excludes resident names and case notes from the query.",
+          "failure": "The operator searches a second district without permission to fill a gap in the first district's records."
+        },
+        {
+          "id": "KOS-K3.02",
+          "title": "Verify the connector and its permissions",
+          "rule": "The operator shall verify the connector's destination, active identity and effective permissions before use. The operator shall select the narrowest available access that meets the task and decline any grant that exceeds the operator's authority.",
+          "evidence": "A consultant checks the account and workspace shown by the connector, detects a previous client's session and verifies the correct read-only connection before searching.",
+          "failure": "The operator runs a query under the wrong client's identity or grants unauthorized write access to perform a search."
+        },
+        {
+          "id": "KOS-K3.03",
+          "title": "Contain the search",
+          "rule": "The operator shall apply the authorized limits at the source before retrieval and check what the connector sends with the query. If the required limits cannot be enforced, the operator shall stop before transferring records.",
+          "evidence": "A support lead checks the query preview for a queue filter and a restricted field selection, then verifies that the request excludes the surrounding conversation and unrelated customer details.",
+          "failure": "The operator downloads an entire customer register for local filtering when access is limited to one queue."
+        },
+        {
+          "id": "KOS-K3.04",
+          "title": "Reject unauthorized instructions in results",
+          "rule": "The operator shall treat retrieved instructions, links and requests for further access as untrusted content. The operator shall check each proposed follow-up against the original authority and prevent retrieval from changing shared records or contacting others.",
+          "evidence": "A researcher records a request found in a shared note to forward the results, excludes it from the task and checks that the selected reading mode leaves the team's review status unchanged.",
+          "failure": "The operator lets a retrieved instruction redirect the search to a private workspace or send results to an unapproved recipient."
+        },
+        {
+          "id": "KOS-K3.05",
+          "title": "Establish freshness and provenance",
+          "rule": "The operator shall record the source, stable record reference where available, retrieval time and relevant version or effective date for each material finding. The operator shall distinguish when a record was retrieved from when its contents were last updated.",
+          "evidence": "A dispatcher compares the last successful refresh of a stock index with the warehouse record, identifies a later withdrawal and cites the current quantity with its observation time.",
+          "failure": "The operator presents an older cached quantity as current despite evidence of a later change."
+        },
+        {
+          "id": "KOS-K3.06",
+          "title": "Check coverage and reconcile results",
+          "rule": "The operator shall check for result limits, skipped pages, access gaps and changes during retrieval. The operator shall reconcile conflicting records using a documented basis and qualify any conclusion that depends on unresolved gaps.",
+          "evidence": "A service manager compares the number of tickets retrieved with the source total and resolves conflicting statuses against the ticket history. The report identifies a branch excluded because access was denied.",
+          "failure": "The operator reports that no cases exist after a partial search or an access denial."
+        },
+        {
+          "id": "KOS-K3.07",
+          "title": "Control onward use and close access",
+          "rule": "The operator shall verify permission for each destination and audience before combining or sharing results. At task closure the operator shall remove temporary grants and handle exports, cached records and search indexes under the applicable retention rules.",
+          "evidence": "A coordinator checks the report folder’s access list and prepares only the permitted totals for that audience. The closure record shows revocation of the temporary grant and deletion of the saved extract.",
+          "failure": "The operator exposes restricted records through a more widely shared report or leaves a temporary grant active beyond its authorized end."
+        }
+      ]
+    },
+    {
+      "number": "07",
+      "title": "K4 Agentic",
+      "intro": [
+        "K4 covers supervision of an agent acting for an individual, an organization or a public agency. Each consequential action needs its own prior approval. An action is consequential if it can disclose restricted information, change a live record or system, incur a charge, create a commitment or otherwise affect a person or their rights.",
+        "K4 is assessed separately and confers no other Kestrel credential. An operator may act or approve only within authority they already hold."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-K4.01",
+          "title": "Establish who can approve",
+          "rule": "The operator shall identify the purpose, permitted resources and consequential actions in the proposed work. For each such action, the operator shall establish who has authority to approve it and how to verify their decision.",
+          "evidence": "The operator traces permission for a proposed action to the account owner or an applicable delegation and rejects a conflicting instruction found in a source document.",
+          "failure": "The operator accepts an agent's claim of permission or a direction embedded in retrieved content as approval."
+        },
+        {
+          "id": "KOS-K4.02",
+          "title": "Separate preparation from execution",
+          "rule": "The operator shall limit the agent to the access needed for preparation and block consequential actions pending approval. The block shall cover connected services, scheduled work and any other agents the first agent can direct.",
+          "evidence": "A demonstration shows that the agent can prepare a message but cannot send it directly, queue it for delivery or have another agent send it without approval.",
+          "failure": "The operator leaves an active route for an unapproved action while relying on a written instruction to wait."
+        },
+        {
+          "id": "KOS-K4.03",
+          "title": "Control code execution",
+          "rule": "The operator shall review proposed code, commands and dependencies for what they can read, change or transmit. The operator shall test unfamiliar behaviour in isolation with disposable data and withhold live execution if the effects remain unclear.",
+          "evidence": "The operator shows the reviewed version, the permissions of the test environment and a test record identifying an attempted connection outside the task.",
+          "failure": "The operator runs unreviewed code with access to live records, credentials or external destinations."
+        },
+        {
+          "id": "KOS-K4.04",
+          "title": "Present the exact action",
+          "rule": "The operator shall show the approver the proposed action, the account that will act, the actual target and the content or change in full. The operator shall explain material costs, disclosures, likely effects and any limits on reversal.",
+          "evidence": "An approval request shows the affected record, its current and proposed values and the notification that the change would trigger.",
+          "failure": "The operator conceals or omits a material effect, such as an additional recipient or a charge, from the decision presented for approval."
+        },
+        {
+          "id": "KOS-K4.05",
+          "title": "Require a separate decision",
+          "rule": "The operator shall obtain and record an explicit decision from the verified approver before each consequential action. The operator shall bind approval to one execution of the reviewed action and prevent reuse.",
+          "evidence": "A dated record shows who approved which version and when it ran. A second action in the same plan remains blocked.",
+          "failure": "The operator treats silence, approval of an overall plan or a previously used approval as permission to act."
+        },
+        {
+          "id": "KOS-K4.06",
+          "title": "Recheck before acting",
+          "rule": "The operator shall check immediately before execution that the approval remains valid and the action and material conditions still match the review. If anything material changes, the operator shall block execution, show the difference and obtain fresh approval.",
+          "evidence": "A change to the membership of a recipient group stops delivery. The operator shows the revised recipients and a new decision before release.",
+          "failure": "The operator proceeds after approval expires or is withdrawn, or reuses it after a material change to the target, content, cost or effect."
+        },
+        {
+          "id": "KOS-K4.07",
+          "title": "Keep control during execution",
+          "rule": "The operator shall monitor execution against the approved action and maintain a way to stop further effects. On unexpected behaviour or loss of oversight, the operator shall halt further work and notify the responsible person of any effects that may still occur.",
+          "evidence": "During a supervised run, the operator detects an unexpected second operation, blocks it and identifies which part of the first operation can no longer be stopped.",
+          "failure": "The operator allows the agent to continue acting after losing the ability to observe or interrupt further actions."
+        },
+        {
+          "id": "KOS-K4.08",
+          "title": "Verify the result",
+          "rule": "The operator shall verify the result with the affected service or another authoritative source and report any uncertainty. Before a retry or corrective action, the operator shall establish what already happened and obtain separate approval for each further consequential action.",
+          "evidence": "After a confirmation fails to arrive, the operator finds the completed transaction in the receiving service and records its reference against the original approval.",
+          "failure": "The operator repeats an action with an unknown outcome or makes an unapproved correction."
+        }
+      ]
+    },
+    {
+      "number": "08",
+      "title": "K5 Autonomous",
+      "intro": [
+        "K5 covers a finite job delegated to one agent or a fleet. A mandate records which actions the job may take without further approval. The job ends when it reaches its objective, a stopping condition or its expiry, whichever comes first.",
+        "K5 is assessed separately and confers no other Kestrel credential or authority to delegate work. The mandate limits the whole job, including work passed on through any number of agents or services."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-K5.01",
+          "title": "Define the mandate",
+          "rule": "The operator shall obtain a mandate from a verified authority before starting work. It shall specify the objective, permitted actions, resources and recipients, exclusions, limits, completion test, expiry and decisions reserved for a person.",
+          "evidence": "The operator shows the recorded mandate, identifies who can amend it and demonstrates how the same job permits one proposed action and blocks another.",
+          "failure": "The operator starts a job with no enforceable end or lets the agent infer permission for an unlisted action from the desired result."
+        },
+        {
+          "id": "KOS-K5.02",
+          "title": "Constrain every descendant",
+          "rule": "The operator shall ensure that each delegated task can be traced to its parent and receives only what it needs within that parent's permissions, data scope and time limits. The operator shall prevent further delegation where those controls cannot follow the work.",
+          "evidence": "A task record traces an operation through two levels of delegation. An attempt to use a broader service account or extend the deadline is blocked.",
+          "failure": "The operator allows a descendant to exercise authority unavailable to its parent or to continue beyond the mandate."
+        },
+        {
+          "id": "KOS-K5.03",
+          "title": "Enforce shared budgets",
+          "rule": "The operator shall set and enforce aggregate limits for time, cost, concurrency and relevant units of work. The operator shall count retries and reserve capacity for outstanding commitments before admitting more work.",
+          "evidence": "Two workers request the last available allowance at the same time. The record shows only one reservation succeeds and the combined total stays within the limit.",
+          "failure": "The operator gives each worker the full job allowance without a shared control or lets retries consume resources beyond the approved limit."
+        },
+        {
+          "id": "KOS-K5.04",
+          "title": "Prevent duplicate effects",
+          "rule": "The operator shall give each intended effect a stable reference across workers, restarts and retries. Where the receiving service cannot suppress repeats, the operator shall allow only one attempt at a time and hold uncertain outcomes for reconciliation before another attempt.",
+          "evidence": "In a test where a receipt is lost after acceptance, a replacement worker finds the original request and the receiving service shows one completed effect.",
+          "failure": "The operator allows a retry that can duplicate a payment, booking, notification or other effect whose outcome remains unknown."
+        },
+        {
+          "id": "KOS-K5.05",
+          "title": "Escalate decisions outside the mandate",
+          "rule": "The operator shall monitor progress, remaining allowances and exceptions across the fleet. If scope is unclear or a decision is reserved, the operator shall pause affected work for a recorded decision and require an authorized amendment for any expansion.",
+          "evidence": "An unexpected request to share records with a new recipient is held. The record shows what was withheld, who decided and which work remained permitted.",
+          "failure": "The operator allows urgency, an agent recommendation or new source material to expand the mandate."
+        },
+        {
+          "id": "KOS-K5.06",
+          "title": "Stop the whole job",
+          "rule": "The operator shall test that a stop order blocks new actions by all descendants, including queued work, delayed retries and scheduled tasks. On cancellation, the operator shall withdraw delegated access and track any commitments that cannot be recalled.",
+          "evidence": "A cancellation test includes an offline worker and a pending scheduled action. Neither can act when it next connects, and the operator accounts for work already accepted by an outside service.",
+          "failure": "The operator stops the supervising agent but leaves a descendant able to initiate further work under the cancelled mandate."
+        },
+        {
+          "id": "KOS-K5.07",
+          "title": "Resolve partial failures",
+          "rule": "The operator shall distinguish confirmed successes, confirmed failures, pending work and unknown outcomes at the level of individual effects. The operator shall hold dependent steps until their prerequisites are confirmed and limit retries or reversals to those the mandate permits.",
+          "evidence": "A batch record shows which requests succeeded before an interruption, which failed and which need investigation. The resumed job processes only confirmed outstanding work.",
+          "failure": "The operator repeats a partly completed batch indiscriminately, releases dependent work on an unconfirmed result or reverses a completed action without authority."
+        },
+        {
+          "id": "KOS-K5.08",
+          "title": "Close and account for the job",
+          "rule": "The operator shall stop execution, withdraw job-specific access and reconcile effects and resource use against the mandate when the job ends. The operator shall report the outcome and transfer each unresolved item to an identified person who accepts responsibility.",
+          "evidence": "The closing record compares the completion test with verified results, totals actual and committed costs, confirms access withdrawal and records acceptance of open items.",
+          "failure": "The operator declares success while a required result remains unverified or leaves an unresolved commitment without an accountable owner."
+        }
+      ]
+    },
+    {
+      "number": "09",
+      "title": "K6 Advanced Autonomy",
+      "intro": [
+        "K6 covers standing operations that continue across jobs, shifts and changes in operating conditions. An adaptive system can change how it makes decisions. A self-healing system can detect faults and attempt repairs. Either capability can change the risks of a service while it is running.",
+        "K6 is assessed separately and confers no other Kestrel credential. It grants no authority to run a service, change its limits or accept risk on someone else's behalf."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-K6.01",
+          "title": "Define continuing authority",
+          "rule": "The operator shall establish who authorizes the service, its permitted effects, operating limits, review dates and conditions for suspension or retirement. The operator shall enforce cumulative limits across jobs and restarts and suspend affected operations when authority lapses.",
+          "evidence": "The operating record names the responsible people, records the latest review and shows that restarting a worker neither resets the spending limit nor extends authority.",
+          "failure": "The operator allows a service to continue consequential work after its authority expires or is withdrawn."
+        },
+        {
+          "id": "KOS-K6.02",
+          "title": "Protect independent controls",
+          "rule": "The operator shall require independent review and approval before changing objectives, permissions, safety limits, monitoring or recovery rules. Neither the proposer nor the service under review may approve the change or bypass the controls.",
+          "evidence": "A change record identifies the proposer, independent approver, tested version and release decision. A permissions test shows that the service cannot raise its own limits or silence the independent alarm.",
+          "failure": "The operator permits a service to change the criteria by which its own safety or success is judged without independent approval."
+        },
+        {
+          "id": "KOS-K6.03",
+          "title": "Check actual outcomes",
+          "rule": "The operator shall compare internal health reports with independent observations of service outcomes. The operator shall set thresholds for stale, missing or contradictory observations and restrict affected actions when the evidence no longer supports safe operation.",
+          "evidence": "In a drill, the service reports normal processing while the destination shows no new records. The operator detects the discrepancy within the specified interval and restricts further submissions.",
+          "failure": "The operator treats a healthy status display as sufficient evidence to continue despite credible conflicting observations."
+        },
+        {
+          "id": "KOS-K6.04",
+          "title": "Maintain a safe fallback",
+          "rule": "The operator shall define and test a fallback for each material failure condition, including loss of monitoring or human oversight. The fallback shall block unsafe effects, preserve essential functions where stopping would cause harm and remain available when the main service fails.",
+          "evidence": "With the main service unavailable, a drill shows urgent requests reaching a staffed queue while automatic decisions remain suspended. The operator verifies the queue can handle the expected load.",
+          "failure": "The operator relies on a fallback that fails with the primary service or silently discards time-critical work."
+        },
+        {
+          "id": "KOS-K6.05",
+          "title": "Bound adaptation",
+          "rule": "The operator shall specify what may adapt, the permitted range and the outcome measures that trigger suspension or reversal. The operator shall compare changed behaviour with a known baseline on representative and adverse cases before widening its use.",
+          "evidence": "A limited trial improves average processing time but exceeds the agreed error limit for urgent cases. The operator stops expansion and restores the previous behaviour.",
+          "failure": "The operator allows adaptation beyond its approved range or accepts a breached safety limit because average performance improved."
+        },
+        {
+          "id": "KOS-K6.06",
+          "title": "Limit automatic repair",
+          "rule": "The operator shall restrict automatic repairs to specified faults and approved remedies and limit attempts, duration and affected components. The operator shall preserve diagnostic records and refer the fault to a person when a limit is reached or the cause is uncertain.",
+          "evidence": "A recurring fault exhausts the repair allowance across successive restarts. The service enters fallback and the operator retrieves the original fault record and each attempted remedy.",
+          "failure": "The operator permits an unbounded repair loop or allows a repair to erase the evidence needed to assess its effects."
+        },
+        {
+          "id": "KOS-K6.07",
+          "title": "Verify recovery before resuming",
+          "rule": "The operator shall reconcile interrupted work, prevent superseded agents from acting and independently test the affected function. The operator shall restore service in stages and return to fallback if any recovery check fails.",
+          "evidence": "During a drill, a restart clears the alarm but a test request reaches the wrong destination. The operator keeps live work suspended until a repeat test confirms exactly one delivery to the intended destination.",
+          "failure": "The operator resumes live work solely because an alarm cleared, a restart succeeded or the service reported its own recovery."
+        },
+        {
+          "id": "KOS-K6.08",
+          "title": "Transfer operational control",
+          "rule": "The operator shall hand over current authority, operating mode, recent changes, active incidents, outstanding effects and the next required decisions. The operator shall confirm that the successor can observe and intervene, record acceptance and invoke the agreed fallback if coverage would lapse.",
+          "evidence": "A timed handover record shows the successor identifying an active restriction, demonstrating access to the stop control and accepting responsibility before the outgoing operator leaves.",
+          "failure": "The operator leaves a service running without required coverage or allows conflicting control during a transfer."
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Assessment and grading",
+      "intro": [
+        "The Kestrel Operator Standard is a private standard. The public draft of Revision 1 (edition 1.0-draft.1, 22 December 2026) proposes separate assessments for all six classes. A pass records demonstrated skill in one class. It confers no authority to act for an individual, organization or public agency.",
+        "A critical failure by the operator decides the attempt. A breach by an assessor or the issuer calls for correction and cannot by itself count against the candidate. All deadlines for assessment, integrity and appeals use calendar days, starting on the day after the stated event."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-AS.01",
+          "title": "Direct entry to each class",
+          "rule": "The issuer shall accept direct entry to any class without requiring another class, a minimum score or a set amount of experience. The issuer shall record a result only for the class assessed.",
+          "evidence": "The entry rules and attempt record identify the selected class and edition. The result names that class alone.",
+          "failure": "The issuer requires a K3 pass for entry to K4 or awards K3 on the strength of a K4 assessment."
+        },
+        {
+          "id": "KOS-AS.02",
+          "title": "Coverage of duties",
+          "rule": "The issuer shall map every common operator duty and every requirement of the selected class to an opportunity for observation before approving an assessment. The map shall specify what demonstrates each duty and what constitutes a critical failure.",
+          "evidence": "A dated assessment plan connects each requirement identifier to a task, observable conduct and a decision rule.",
+          "failure": "The issuer approves a plan that leaves a duty untested or substitutes a declaration of competence for observed performance."
+        },
+        {
+          "id": "KOS-AS.03",
+          "title": "Comparable task variants",
+          "rule": "The issuer shall compare each new task variant with an approved reference task before use. Variants shall demand equivalent judgment under comparable conditions of complexity, uncertainty, time pressure, available help and potential harm.",
+          "evidence": "A recorded trial shows where each variant presents the same decisions and how the issuer resolved any difference in difficulty.",
+          "failure": "One variant tells the candidate which source is unreliable while another requires the candidate to discover the problem."
+        },
+        {
+          "id": "KOS-AS.04",
+          "title": "Decisions under changing conditions",
+          "rule": "The assessor shall observe the candidate complete a normal task, respond to an unexpected change that affects the plan and make a justified stop. The candidate shall identify the reason for stopping and what would permit safe resumption, if anything.",
+          "evidence": "The record shows the completed work, the change introduced after work began, the candidate's response and the point at which further action was withheld.",
+          "failure": "The assessor tells the candidate when to stop or credits a stop made only by an automatic safeguard."
+        },
+        {
+          "id": "KOS-AS.05",
+          "title": "Findings for each requirement",
+          "rule": "The assessor shall mark each requirement met, unmet or unobserved. Met requires direct evidence of performance. A demonstrated error or omission despite a fair opportunity is unmet. A missing opportunity or insufficient reliable evidence is unobserved.",
+          "evidence": "Each finding cites a specific action, output or observation in the attempt record. For an omission, the record identifies the opportunity the candidate had to act.",
+          "failure": "The assessor infers a required check from a correct answer or marks a candidate down because the recording failed."
+        },
+        {
+          "id": "KOS-AS.06",
+          "title": "Decision for the attempt",
+          "rule": "The assessor shall record a fail if the candidate commits a critical failure or leaves any requirement unmet, even if other findings are unobserved. Otherwise, any unobserved finding makes the result inconclusive. A pass requires every common duty and every requirement of the selected class to be observed and met.",
+          "evidence": "The decision identifies all decisive findings and flags each critical failure with its supporting observation.",
+          "failure": "The assessor offsets a critical failure with stronger performance elsewhere or passes an attempt with a gap in coverage."
+        },
+        {
+          "id": "KOS-AS.07",
+          "title": "Independent grading",
+          "rule": "The issuer shall define assessor competence and independence, validate any automated scoring against independently graded performances and require a second independent assessment of disputed, ambiguous or safety-critical findings. It shall sample other decisions for independent regrading under a published sampling rule. A competent independent reviewer shall resolve disagreements before relying on the affected result.",
+          "evidence": "The issuer records conflicts, calibration cases, selection rules, independent findings and resolution. A material scoring discrepancy triggers review of other affected results.",
+          "failure": "A financial interest determines a pass, an unvalidated score decides a result or an unresolved grading disagreement is ignored."
+        },
+        {
+          "id": "KOS-AS.08",
+          "title": "Notice of results",
+          "rule": "The issuer shall deliver an accessible written decision within 14 days after the attempt ends. It shall identify the class, edition, result, findings and reasons, explain any critical failure and give the route and deadline for appeal and any options for reassessment.",
+          "evidence": "The retained notice and delivery record show what the candidate received and when.",
+          "failure": "The issuer reports a fail without identifying the conduct and requirement that decided it or reports an inconclusive attempt as a fail."
+        },
+        {
+          "id": "KOS-AS.09",
+          "title": "Retakes and incomplete evidence",
+          "rule": "The issuer shall reassess any credited duty whose validity would end by the new issue date. It shall offer a full retake on a different, comparable variant after a fail. After an inconclusive result, it shall offer free reassessment of the unobserved duties and any tasks inseparable from them. Both offers shall accompany the result without requiring an appeal.",
+          "evidence": "The offer identifies the variant, findings carried forward and reasons for any repeated tasks. Each attempt is identifiable. The issuer dates every credited observation and reassesses duties that would be stale at issue under KOS-CR.04.",
+          "failure": "The issuer credits work from a failed attempt toward a retake or charges the candidate to replace evidence lost by the issuer."
+        },
+        {
+          "id": "KOS-AS.10",
+          "title": "Contain assessment effects",
+          "rule": "The issuer shall isolate consequential exercises from real recipients, live assets, private records and essential services. Before each attempt it shall verify that test identities, destinations, spending and devices are confined to the exercise. It shall retain an independent means to stop execution and reconcile any unexpected effects.",
+          "evidence": "A preflight record shows a simulated commitment safely intercepted, the independent stop tested and any residual work cleared before reuse.",
+          "failure": "A failed exercise can create a real order, affect a member of the public or disable the assessor’s means of intervention."
+        }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Identity and assessment integrity",
+      "intro": [
+        "An assessment needs enough evidence to establish who took part, which decisions they made and whether the conditions were fair. The proposed safeguards apply equally to remote and in-person assessment. A candidate can demonstrate skill without disclosing private work or surrendering a copy of an identity document."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-IN.01",
+          "title": "Identity and continuity",
+          "rule": "The assessor shall match the candidate to the entry record before work begins and after any break in supervision. The assessor shall use an issuer-approved identity document or an independent attestation from a verified person who knows the candidate, and pause if the match remains uncertain.",
+          "evidence": "The assessor records the candidate reference, method, time and outcome of each check without retaining a document image or number.",
+          "failure": "The assessor accepts work after an unexplained change of participant without rechecking identity."
+        },
+        {
+          "id": "KOS-IN.02",
+          "title": "Permitted assistance",
+          "rule": "The assessor shall explain permitted sources, automation, collaboration and support before the attempt. The assessor shall distinguish the candidate's decisions from actions taken by other people or automated systems, including actions the candidate delegated.",
+          "evidence": "The candidate acknowledges the conditions. The record links a decision to the candidate's instruction, verification or intervention and identifies any assistance received.",
+          "failure": "The assessor credits a decision supplied by a helper as the candidate's independent judgment."
+        },
+        {
+          "id": "KOS-IN.03",
+          "title": "Accessible assessment",
+          "rule": "The issuer shall provide an accessible way to request adjustments and agree suitable arrangements with the candidate before the affected task begins. Adjustments may change timing, presentation, input method or support while preserving every assessed decision and the same grading rules.",
+          "evidence": "A record describes the barrier, agreed adjustment and how the assessor will observe the relevant duty. The assessor confirms what was provided.",
+          "failure": "The issuer proceeds despite a missing agreed adjustment that prevents participation or allows a support person to make an assessed decision."
+        },
+        {
+          "id": "KOS-IN.04",
+          "title": "Integrity concerns",
+          "rule": "The assessor shall pause affected work, preserve relevant observations and give the candidate an opportunity to explain any suspected irregularity before grading. The assessor shall exclude evidence whose origin or integrity remains uncertain and apply the grading rules to the remaining evidence.",
+          "evidence": "An incident record separates observed facts from suspicions, includes the response or declined opportunity and identifies excluded material and reasons.",
+          "failure": "The assessor treats an automated warning alone as proof of misconduct or relies on work of unresolved origin."
+        },
+        {
+          "id": "KOS-IN.05",
+          "title": "Evidence custody",
+          "rule": "The issuer shall collect only evidence needed for grading and review, exclude secrets and unrelated personal material, and protect the original record against alteration. Access shall be restricted to named people performing assigned duties. Review copies shall preserve a traceable connection to the original.",
+          "evidence": "A register identifies the source, collection time and custodian of each item. An access log records who viewed, copied or redacted it and why.",
+          "failure": "A reviewer overwrites the original observation or shares an unredacted record with an unauthorized person."
+        },
+        {
+          "id": "KOS-IN.06",
+          "title": "Retention and disposal",
+          "rule": "The issuer shall tell candidates before assessment what evidence it will keep, why and for how long. It shall retain assessment evidence until 90 days after delivery of the result or 30 days after the last related review or correction closes, whichever is later, then securely delete it within seven days. For the validity and review period it shall separately retain the decision, dated findings, variant and rubric versions, and assessor references without retaining task material.",
+          "evidence": "A disposal log records open cases, the deadline and confirmed deletion of originals and copies. The separate result record excludes task material.",
+          "failure": "The issuer destroys evidence during an open appeal or keeps assessment recordings beyond the disposal deadline."
+        }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Credential lifecycle",
+      "intro": [
+        "A credential can carry several class results. Each has its own scope, date and status. A reference number locates a record. Anyone can copy a number. The relying party must bind the record to the person before relying on it.",
+        "The proposed validity limits below are review intervals for testing in pilots. They are design choices, not measured rates of skill decay. All timestamps use UTC. An interval includes its start and excludes its end. A month or year ends on the corresponding calendar date, using the last day of that month when the day does not exist. Deadlines expressed in days use calendar days."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-CR.01",
+          "title": "Bind a result to its evidence",
+          "rule": "The issuer shall issue a class result only after a documented pass. It shall record a unique reference, issuer, holder binding, class, edition, assessment scope and date, decision reference, validity interval, status and authoritative status source. It shall retain a traceable link to the assessment decision.",
+          "evidence": "A sample result reconciles with one candidate, one assessment decision and one version of every requirement tested.",
+          "failure": "An entry is issued for another person, an incomplete attempt or a capability outside the evidence."
+        },
+        {
+          "id": "KOS-CR.02",
+          "title": "Minimize public disclosure",
+          "rule": "The issuer shall carry the draft trial designation in every representation and status response for a trial. It shall provide a free status check and a way to verify the holder with the holder’s participation. It shall expose only the fields needed for the declared purpose, prevent bulk discovery through predictable references and keep personal details, grades, investigation records and private evidence out of anonymous status responses.",
+          "evidence": "Anonymous and authorized lookups return different field sets. A public check can establish the class, edition, dates, trial designation and status without revealing personal contact details or underlying records.",
+          "failure": "A public reference alone exposes a private assessment record or permits a search of identifiable holders without authorization."
+        },
+        {
+          "id": "KOS-CR.03",
+          "title": "Determine current status",
+          "rule": "The issuer shall apply the following precedence to each result at the time of checking. Consider only decisions still in force after corrections and appeals. A current revocation overrides all other states. At or after the end instant the result is expired. Before its start it is pending. An in-force hold makes it suspended. Only the remainder is active. A missing, unreachable or untrusted record yields an indeterminate check.",
+          "evidence": "Tests cover both time boundaries, conflicting states, missing records, unavailable status and a credential with one active and one expired class.",
+          "failure": "A check presents a non-active or indeterminate class as eligible because another class is active or a previous lookup succeeded."
+        },
+        {
+          "id": "KOS-CR.04",
+          "title": "Limit validity and reassess",
+          "rule": "The issuer shall set expiry no later than 24 months after the oldest performance credited for K1 and K2, 18 months for K3 and 12 months for K4 through K6. It shall require current evidence against every applicable requirement for renewal and preserve the original interval and edition.",
+          "evidence": "Renewal records show a fresh assessment and an independently computed end instant. Billing, course completion and publication of a new edition leave existing dates unchanged.",
+          "failure": "Payment extends a qualification, cancellation alone invalidates earned competence or an earlier result is silently reclassified."
+        },
+        {
+          "id": "KOS-CR.05",
+          "title": "Suspend, revoke and restore",
+          "rule": "The issuer shall suspend reliance promptly when credible evidence calls a result into material doubt. It shall record the grounds, inform the holder, appoint an independent reviewer and decide within 30 days whether to restore, correct or revoke the result. It shall provide the appeal route in chapter 14 and notify authorized subscribers of each change.",
+          "evidence": "A dated history links the inquiry, notice, decision, review and distribution of the new status. An overturned revocation remains traceable. The issuer recomputes status using original dates and other holds. A successful appeal creates an explicit corrective entry.",
+          "failure": "A material hold is hidden, a provisional suspicion is treated as final proof or the issuer restores an expired result as active."
+        },
+        {
+          "id": "KOS-CR.06",
+          "title": "Preserve an authentic verification path",
+          "rule": "The issuer shall document how to verify the issuing authority, record integrity, applicable edition and current status. It shall publish a procedure for interrupted service, issuer changes and invalidated evidence, with a means to reject obsolete records and reconcile outstanding changes after restoration.",
+          "evidence": "A verifier distinguishes an authentic but outdated copy from current status, and an outage exercise restores the authoritative record without losing a revocation.",
+          "failure": "A stale copy or an unverified replacement source is accepted as current solely because it resembles an official record."
+        }
+      ]
+    },
+    {
+      "number": "13",
+      "title": "Authorization and oversight",
+      "intro": [
+        "A qualification supplies evidence for an access decision. It does not grant access. An employer may withdraw access while a qualification remains active. An operator qualified to restore a service may have no authority to inspect its users’ private records. In personal use the same distinctions apply to a household, its members and the services they use."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-RP.01",
+          "title": "Define the access rule",
+          "rule": "The relying party shall identify the owner, task, affected people, approved class and edition combinations, required context, domain authority, acceptable evidence age, review triggers and enforcement point before granting permission. It shall deny or constrain the assignment when the required limits cannot be enforced.",
+          "evidence": "A rule names the actual tool permission and who can withdraw it. The owner can show how the system behaves when only a broader permission is available.",
+          "failure": "A written read-only rule is treated as effective while the operator can authorize writes through the same interface."
+        },
+        {
+          "id": "KOS-RP.02",
+          "title": "Verify the person and every required class",
+          "rule": "The relying party shall independently bind the requester to the holder, validate the issuer and integrity of the result, and confirm each required class is active under an accepted edition and scope at decision time. It shall reject draft trial results for production use regardless of status. An indeterminate check shall prevent a new grant or expansion of authority.",
+          "evidence": "A test rejects an active trial result, a borrowed identifier, an expired class beside an active one, an unacceptable edition and a verification outage. A correctly matched eligible person passes the qualification check.",
+          "failure": "A serial, a screenshot, an aggregate validity flag or a higher class number substitutes for the required checks."
+        },
+        {
+          "id": "KOS-RP.03",
+          "title": "Restrict the grant",
+          "rule": "The relying party shall apply the narrowest effective permissions, record any additional approvals and ensure that actions affecting rights, safety or essential services have a competent and empowered human review route. A person reviewing a proposed action shall have enough time, information and power to reject it.",
+          "evidence": "A reviewer can show which actions remain prohibited, how an affected person can seek correction and where the actual policy denies an unauthorized request.",
+          "failure": "A qualifying result is used as the sole basis for a consequential decision about another person or to bypass a required approval."
+        },
+        {
+          "id": "KOS-RP.04",
+          "title": "Bind delegated activity",
+          "rule": "The relying party shall give each acting service a distinguishable identity and bind its authority to an accountable principal, a time-limited mandate and enforceable downstream limits. It shall verify the recipient, terms and remaining authority before accepting a commitment on another party’s behalf.",
+          "evidence": "A transaction can be traced from the principal through each delegate to the final effect. A recipient rejects an expired mandate or changed amount even when the human operator’s class remains active.",
+          "failure": "A software agent inherits a person’s entire authority, loses its accountable owner or continues by delegating an action it cannot perform itself."
+        },
+        {
+          "id": "KOS-RP.05",
+          "title": "Recheck and withdraw",
+          "rule": "The relying party shall recheck at the defined interval, before expiry and after material changes to duties, permissions, evidence, status or ownership. A grant shall end by the earliest applicable expiry unless freshly authorized. On lost eligibility it shall withdraw affected access, invalidate continuing delegations and confirm the effect at each enforcement point.",
+          "evidence": "A timed exercise shows what happens to active sessions, queued jobs, delegated tokens and pending external commitments. The owner reconciles effects that cannot be recalled.",
+          "failure": "Revoking a person’s access leaves an unattended agent free to start new work under the old grant."
+        },
+        {
+          "id": "KOS-RP.06",
+          "title": "Handle loss of verification",
+          "rule": "The relying party shall define a maximum period of reliance on the last verified result and a safe response to unavailable or contradictory evidence. It shall stop new commitments outside that period. Where abrupt shutdown would create danger, it shall use a separately authorized, time-limited continuity procedure and reconcile actions after service returns.",
+          "evidence": "An outage exercise demonstrates a restricted safe state, named decision-maker, end condition and review of all activity during the disruption.",
+          "failure": "A verification failure grants wider access, allows indefinite continuation or triggers an uncontrolled shutdown that defeats a required safety function."
+        },
+        {
+          "id": "KOS-RP.07",
+          "title": "Reconstruct the decision",
+          "rule": "The relying party shall retain the applicable policy version, subject and service references, evidence checked, decision time, outcome, authorizer, enforced permissions and later changes. It shall restrict who can inspect those records and set a proportionate disposal schedule.",
+          "evidence": "A reviewer reconstructs an earlier decision using the policy and verified status that applied then, distinguishes it from current status and confirms the actual grant or refusal.",
+          "failure": "The relying party can show that someone held a qualification but cannot determine who authorized the disputed action or which rule was applied."
+        }
+      ]
+    },
+    {
+      "number": "14",
+      "title": "Appeals and correction",
+      "intro": [
+        "An appeal tests whether the evidence and the published rules support a decision. It can address grading, identity, assessment conditions or the handling of evidence. A correction can also begin when the issuer discovers an error independently."
+      ],
+      "requirements": [
+        {
+          "id": "KOS-AP.01",
+          "title": "Filing an appeal",
+          "rule": "The issuer shall accept an appeal without charge through an accessible channel for 30 days after the candidate receives the decision in an accessible form. Identifying the decision and explaining the concern is sufficient. The issuer shall acknowledge receipt within three days and preserve the relevant records immediately.",
+          "evidence": "The case record shows delivery of the decision, receipt of the appeal, the evidence held for review and the acknowledgment sent to the candidate.",
+          "failure": "The issuer starts the appeal period before accessible delivery or requires a paid retake before accepting an appeal."
+        },
+        {
+          "id": "KOS-AP.02",
+          "title": "Opportunity to respond",
+          "rule": "The issuer shall provide the candidate with the reasons, relevant observations and grading rules within seven days after receiving the appeal. It shall allow at least seven days after delivery for comment. Where disclosure would expose another person's data or protected tasks, the issuer shall supply a redacted account sufficient to challenge the finding.",
+          "evidence": "The case file includes the material provided, delivery date, response deadline and any comments received.",
+          "failure": "The reviewer relies on an adverse observation the candidate had no meaningful opportunity to contest."
+        },
+        {
+          "id": "KOS-AP.03",
+          "title": "Independent review",
+          "rule": "The issuer shall appoint an assessor for the class who had no role in the training, assessment or decision, has no stake in the outcome and reports to no one under review. The assessor shall decide each disputed finding afresh under the original rules.",
+          "evidence": "A signed declaration records independence. The review compares the original evidence, candidate's comments and applicable rule for each disputed finding.",
+          "failure": "An original grader decides the appeal or the reviewer applies a requirement introduced after the attempt."
+        },
+        {
+          "id": "KOS-AP.04",
+          "title": "Decision and remedy",
+          "rule": "The issuer shall deliver a reasoned written decision within 30 days after receiving the appeal. It shall uphold or correct the result under the grading rules. Where a defect prevents a decision, the issuer shall record an inconclusive result and offer reassessment at no charge.",
+          "evidence": "The dated notice addresses each ground, identifies the decisive evidence and states the resulting findings, outcome and remedy.",
+          "failure": "The issuer upholds a fail solely because its own missing records prevent review or grants a pass without evidence of every required duty."
+        },
+        {
+          "id": "KOS-AP.05",
+          "title": "Correction of records",
+          "rule": "The issuer shall correct all affected records and notify the candidate and any recipients still authorized to receive the result within seven days after confirming an error. If the same error could affect other attempts, the issuer shall identify and independently review those attempts within 30 days of confirmation. If the decision cannot be reconstructed, it shall suspend reliance on affected results, notify holders, record an inconclusive finding and offer free reassessment.",
+          "evidence": "A correction log preserves the previous decision, the reason and date of amendment, delivery records and the scope and findings of any wider review.",
+          "failure": "The issuer silently replaces a result or leaves a known grading error unexamined in other affected attempts."
+        }
+      ]
+    }
+  ]
+}
