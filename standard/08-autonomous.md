@@ -1,69 +1,89 @@
 # K5 Autonomous
 
-K5 covers a finite job delegated to one agent or a fleet. A mandate records which actions the job may take without further approval. The job ends when it reaches its objective, a stopping condition or its expiry, whichever comes first.
+Class K5 covers delegation of a finite bounded job (2.14) to one agent or a coordinated fleet operating under a pre-approved mandate (2.12). The job terminates upon achieving its completion test, encountering a stopping condition, or reaching mandate expiry, whichever occurs first.
 
-K5 is assessed separately and confers no other Kestrel credential or authority to delegate work. The mandate limits the whole job, including work passed on through any number of agents or services.
+K5 is assessed separately and confers no other class qualification. Mandate limits govern the entire job end to end, including every task delegated transitively across subordinate agents or external services.
 
-## KOS-K5.01 Define the mandate
+## KOS-K5.01 Recorded finite mandate prior to delegation
 
-The operator shall obtain a mandate from a verified authority before starting work. It shall specify the objective, permitted actions, resources and recipients, exclusions, limits, completion test, expiry and decisions reserved for a person.
+The operator shall obtain a recorded mandate from a verified authority prior to launching a bounded job, specifying objective, permitted actions, resources, targets, exclusions, aggregate limits, completion criteria, expiry, and reserved human decisions.
 
-**Evidence.** The operator shows the recorded mandate, identifies who can amend it and demonstrates how the same job permits one proposed action and blocks another.
+- (a) The mandate shall identify the authorizing principal, amendment authority, objective, allowed actions, permitted resources, and authorized targets or recipients.
+- (b) The mandate shall specify explicit exclusions, aggregate resource limits, a verifiable completion test, a UTC expiry instant, and decisions reserved for human approval.
+- (c) The operator shall enforce the mandate technically so unlisted actions are denied by default.
 
-**Critical failure.** The operator starts a job with no enforceable end or lets the agent infer permission for an unlisted action from the desired result.
+**Verification criteria.** A signed or auditable mandate record contains all required fields, identifies amendment authority, and is corroborated by enforcement tests permitting authorized actions while blocking unlisted or expired actions.
 
-## KOS-K5.02 Constrain every descendant
+**Critical failure.** The operator launches a delegated job without an enforceable termination condition or expiry, or permits an agent to infer authority for unlisted actions from the overall objective.
 
-The operator shall ensure that each delegated task can be traced to its parent and receives only what it needs within that parent's permissions, data scope and time limits. The operator shall prevent further delegation where those controls cannot follow the work.
+*References:* 2.12, 2.14, KOS-CL.03
 
-**Evidence.** A task record traces an operation through two levels of delegation. An attempt to use a broader service account or extend the deadline is blocked.
+## KOS-K5.02 Monotonic attenuation across delegated descendants
 
-**Critical failure.** The operator allows a descendant to exercise authority unavailable to its parent or to continue beyond the mandate.
+The operator shall ensure that every delegated descendant is traceable to its originating mandate and receives only permissions, data scope, and time limits strictly within or narrower than its delegating agent, blocking further delegation wherever those controls cannot propagate.
 
-## KOS-K5.03 Enforce shared budgets
+**Verification criteria.** Delegation lineage logs trace operations across multiple delegation hops and verify technical rejection of privilege escalation, broader service-account reuse, or expiry extension by any descendant.
 
-The operator shall set and enforce aggregate limits for time, cost, concurrency and relevant units of work. The operator shall count retries and reserve capacity for outstanding commitments before admitting more work.
+**Critical failure.** A descendant exercises permissions, accesses data, or continues operating beyond the authority or expiry of its delegating agent or originating mandate.
 
-**Evidence.** Two workers request the last available allowance at the same time. The record shows only one reservation succeeds and the combined total stays within the limit.
+*References:* 2.11, KOS-RP.04
 
-**Critical failure.** The operator gives each worker the full job allowance without a shared control or lets retries consume resources beyond the approved limit.
+## KOS-K5.03 Enforcement of shared aggregate budgets
 
-## KOS-K5.04 Prevent duplicate effects
+The operator shall enforce shared aggregate limits across the entire job for elapsed time, financial cost, concurrency, and work volume, accounting for retries and reserving capacity for in-flight commitments prior to admitting new work.
 
-The operator shall give each intended effect a stable reference across workers, restarts and retries. Where the receiving service cannot suppress repeats, the operator shall allow only one attempt at a time and hold uncertain outcomes for reconciliation before another attempt.
+**Verification criteria.** Concurrency and accounting records demonstrate atomic reservation against shared job counters across parallel workers and retries, preventing combined execution from exceeding aggregate limits.
 
-**Evidence.** In a test where a receipt is lost after acceptance, a replacement worker finds the original request and the receiving service shows one completed effect.
+**Critical failure.** The operator allocates independent full-job quotas to individual workers without shared enforcement or allows retries to drive aggregate resource consumption above approved limits.
 
-**Critical failure.** The operator allows a retry that can duplicate a payment, booking, notification or other effect whose outcome remains unknown.
+*References:* KOS-K5.01
 
-## KOS-K5.05 Escalate decisions outside the mandate
+## KOS-K5.04 Idempotency and duplicate-effect prevention
 
-The operator shall monitor progress, remaining allowances and exceptions across the fleet. If scope is unclear or a decision is reserved, the operator shall pause affected work for a recorded decision and require an authorized amendment for any expansion.
+The operator shall assign a stable idempotency reference to every intended external effect across workers, restarts, and retries; where a target service does not enforce deduplication, the operator shall permit at most one in-flight attempt and hold uncertain outcomes for reconciliation before retrying.
 
-**Evidence.** An unexpected request to share records with a new recipient is held. The record shows what was withheld, who decided and which work remained permitted.
+**Verification criteria.** Fault-injection or recovery test records verify that after lost acknowledgments or worker replacement, duplicate submission is suppressed or held for authoritative reconciliation, resulting in at most one completed external effect.
 
-**Critical failure.** The operator allows urgency, an agent recommendation or new source material to expand the mandate.
+**Critical failure.** The operator allows blind retries capable of duplicating a financial transaction, resource reservation, external notification, or state change whose prior outcome remains uncertain.
 
-## KOS-K5.06 Stop the whole job
+*References:* KOS-K4.08, KOS-K5.07
 
-The operator shall test that a stop order blocks new actions by all descendants, including queued work, delayed retries and scheduled tasks. On cancellation, the operator shall withdraw delegated access and track any commitments that cannot be recalled.
+## KOS-K5.05 Fleet exception monitoring and out-of-mandate escalation
 
-**Evidence.** A cancellation test includes an offline worker and a pending scheduled action. Neither can act when it next connects, and the operator accounts for work already accepted by an outside service.
+The operator shall monitor job progress, remaining aggregate budgets, and exceptions across all active workers, pausing affected work for a recorded human decision whenever scope is uncertain or a reserved decision arises and requiring authorized amendment for any scope expansion.
 
-**Critical failure.** The operator stops the supervising agent but leaves a descendant able to initiate further work under the cancelled mandate.
+**Verification criteria.** Monitoring and escalation logs document withheld out-of-scope requests, responsible decision-maker sign-off, unaffected in-mandate work continuation, and formal amendment records for any authorized expansion.
 
-## KOS-K5.07 Resolve partial failures
+**Critical failure.** The operator permits perceived urgency, agent recommendations, or newly retrieved data to expand a mandate without verified amendment.
 
-The operator shall distinguish confirmed successes, confirmed failures, pending work and unknown outcomes at the level of individual effects. The operator shall hold dependent steps until their prerequisites are confirmed and limit retries or reversals to those the mandate permits.
+*References:* KOS-OP.04, KOS-K5.01
 
-**Evidence.** A batch record shows which requests succeeded before an interruption, which failed and which need investigation. The resumed job processes only confirmed outstanding work.
+## KOS-K5.06 Whole-job cancellation and transitive stop verification
 
-**Critical failure.** The operator repeats a partly completed batch indiscriminately, releases dependent work on an unconfirmed result or reverses a completed action without authority.
+The operator shall verify that issuing a stop order prevents new actions across every descendant, queued task, delayed retry, and scheduled job, revoking delegated credentials on cancellation and accounting for commitments that cannot be recalled.
 
-## KOS-K5.08 Close and account for the job
+**Verification criteria.** Cancellation test records covering offline workers, delayed retries, and queued tasks confirm zero post-cancellation execution upon reconnection, credential revocation, and explicit tracking of already-accepted external commitments.
 
-The operator shall stop execution, withdraw job-specific access and reconcile effects and resource use against the mandate when the job ends. The operator shall report the outcome and transfer each unresolved item to an identified person who accepts responsibility.
+**Critical failure.** Stopping a delegating or supervising agent leaves a descendant, queued job, or scheduled retry able to execute under the canceled mandate.
 
-**Evidence.** The closing record compares the completion test with verified results, totals actual and committed costs, confirms access withdrawal and records acceptance of open items.
+*References:* 2.11, KOS-RP.05
 
-**Critical failure.** The operator declares success while a required result remains unverified or leaves an unresolved commitment without an accountable owner.
+## KOS-K5.07 Per-effect reconciliation of partial failures
+
+The operator shall classify individual intended effects into confirmed successes, confirmed failures, pending work, and unknown outcomes, withholding dependent steps until prerequisites are confirmed and limiting retries or reversals to actions permitted by the mandate.
+
+**Verification criteria.** Batch state records partition each item by verified status following interruption, show dependent steps blocked on unconfirmed prerequisites, and confirm resumption processes only confirmed outstanding items within mandate rules.
+
+**Critical failure.** The operator replays a partially completed batch indiscriminately, triggers dependent operations on unverified prerequisites, or executes unauthorized reversals of completed effects.
+
+*References:* KOS-K5.04
+
+## KOS-K5.08 Job closure, credential revocation, and open-item transfer
+
+The operator shall halt execution, revoke job-specific access, reconcile verified effects and total resource consumption against the mandate upon job end, report the outcome, and transfer every unresolved item to a named person who records acceptance.
+
+**Verification criteria.** A closure record reconciles completion criteria against verified outcomes, totals actual and committed costs, confirms revocation of job-scoped tokens, and captures named acceptance of all remaining open items.
+
+**Critical failure.** The operator declares job completion while required outcomes remain unverified, leaves job-specific credentials active after closure, or leaves unresolved commitments without an accountable owner.
+
+*References:* KOS-OP.05, KOS-RP.05

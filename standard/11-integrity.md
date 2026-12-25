@@ -1,51 +1,73 @@
 # Identity and assessment integrity
 
-An assessment needs enough evidence to establish who took part, which decisions they made and whether the conditions were fair. The proposed safeguards apply equally to remote and in-person assessment. A candidate can demonstrate skill without disclosing private work or surrendering a copy of an identity document.
+This clause specifies identity verification, permitted-assistance disclosure, accessibility accommodation, irregularity handling, evidence custody, and retention safeguards applicable equally to remote and in-person assessments.
 
-## KOS-IN.01 Identity and continuity
+These controls are designed to verify candidate authorship and fairness without requiring candidates to expose unrelated private work or surrender retained copies of government identity documents.
 
-The assessor shall match the candidate to the entry record before work begins and after any break in supervision. The assessor shall use an issuer-approved identity document or an independent attestation from a verified person who knows the candidate, and pause if the match remains uncertain.
+## KOS-IN.01 Candidate identity and session continuity verification
 
-**Evidence.** The assessor records the candidate reference, method, time and outcome of each check without retaining a document image or number.
+The assessor shall verify that the participating candidate matches the registration record before assessment begins and after any interruption in supervision, using an issuer-approved identity document or independent attestation from a verified party, and shall pause if identity remains uncertain.
 
-**Critical failure.** The assessor accepts work after an unexplained change of participant without rechecking identity.
+**Verification criteria.** Verification logs record candidate reference, verification method, UTC timestamps, and pass/pause outcomes for initial and post-break checks without storing identity document images or document numbers.
 
-## KOS-IN.02 Permitted assistance
+**Critical failure.** The assessor accepts assessment work following an unverified participant change or break in supervision without re-establishing candidate identity, or retains prohibited copies of identity documents.
 
-The assessor shall explain permitted sources, automation, collaboration and support before the attempt. The assessor shall distinguish the candidate's decisions from actions taken by other people or automated systems, including actions the candidate delegated.
+*References:* KOS-CR.01
 
-**Evidence.** The candidate acknowledges the conditions. The record links a decision to the candidate's instruction, verification or intervention and identifies any assistance received.
+## KOS-IN.02 Disclosure of permitted assistance and authorship attribution
 
-**Critical failure.** The assessor credits a decision supplied by a helper as the candidate's independent judgment.
+The assessor shall state all permitted reference materials, automation tools, collaboration rules, and support conditions prior to the attempt and shall distinguish the candidate's own decisions from actions performed by other individuals or automated systems, including delegated agents.
 
-## KOS-IN.03 Accessible assessment
+**Verification criteria.** Attempt records capture candidate acknowledgment of assessment conditions and trace each evaluated decision to the candidate's instruction, verification, or intervention while logging any permitted assistance used.
 
-The issuer shall provide an accessible way to request adjustments and agree suitable arrangements with the candidate before the affected task begins. Adjustments may change timing, presentation, input method or support while preserving every assessed decision and the same grading rules.
+**Critical failure.** The assessor credits a decision made by an external helper or an unverified autonomous action as the candidate's independent operator judgment.
 
-**Evidence.** A record describes the barrier, agreed adjustment and how the assessor will observe the relevant duty. The assessor confirms what was provided.
+*References:* KOS-IN.03
 
-**Critical failure.** The issuer proceeds despite a missing agreed adjustment that prevents participation or allows a support person to make an assessed decision.
+## KOS-IN.03 Reasonable accessibility adjustments
 
-## KOS-IN.04 Integrity concerns
+The issuer shall provide an accessible process to request assessment accommodations and agree suitable adjustments with the candidate before affected tasks begin, permitting adaptations in timing, presentation, input modality, or support while preserving every assessed decision and identical grading criteria.
 
-The assessor shall pause affected work, preserve relevant observations and give the candidate an opportunity to explain any suspected irregularity before grading. The assessor shall exclude evidence whose origin or integrity remains uncertain and apply the grading rules to the remaining evidence.
+**Verification criteria.** Accommodation records document the barrier, agreed adjustment, observation plan preserving every required decision, and assessor confirmation of delivery during the attempt.
 
-**Evidence.** An incident record separates observed facts from suspicions, includes the response or declined opportunity and identifies excluded material and reasons.
+**Critical failure.** The issuer proceeds with an assessment despite failing to deliver an agreed accommodation that enables participation, or allows a support aide to make an assessed decision on the candidate's behalf.
 
-**Critical failure.** The assessor treats an automated warning alone as proof of misconduct or relies on work of unresolved origin.
+*References:* 2.27, KOS-AS.05
 
-## KOS-IN.05 Evidence custody
+## KOS-IN.04 Fair handling of suspected integrity irregularities
 
-The issuer shall collect only evidence needed for grading and review, exclude secrets and unrelated personal material, and protect the original record against alteration. Access shall be restricted to named people performing assigned duties. Review copies shall preserve a traceable connection to the original.
+The assessor shall pause affected tasks upon observing a suspected integrity irregularity, preserve relevant observations, afford the candidate an opportunity to explain before grading, exclude evidence whose origin or integrity remains unresolved, and apply standard grading rules to the remaining verified evidence.
 
-**Evidence.** A register identifies the source, collection time and custodian of each item. An access log records who viewed, copied or redacted it and why.
+**Verification criteria.** An integrity incident record separates objective observations from hypotheses, logs the candidate's explanation or declined opportunity, identifies excluded evidence with rationale, and applies Clause 10 grading rules to remaining valid evidence.
 
-**Critical failure.** A reviewer overwrites the original observation or shares an unredacted record with an unauthorized person.
+**Critical failure.** The assessor treats an automated anomaly flag alone as conclusive proof of misconduct or grades work whose authorship or integrity remains unresolved.
 
-## KOS-IN.06 Retention and disposal
+*References:* KOS-AS.05, KOS-AS.06
 
-The issuer shall tell candidates before assessment what evidence it will keep, why and for how long. It shall retain assessment evidence until 90 days after delivery of the result or 30 days after the last related review or correction closes, whichever is later, then securely delete it within seven days. For the validity and review period it shall separately retain the decision, dated findings, variant and rubric versions, and assessor references without retaining task material.
+## KOS-IN.05 Minimization and chain of custody for assessment evidence
 
-**Evidence.** A disposal log records open cases, the deadline and confirmed deletion of originals and copies. The separate result record excludes task material.
+The issuer shall collect only evidence necessary for grading and review, exclude secrets and unrelated personal data, protect original records against alteration, restrict access to named authorized personnel, and maintain traceable linkage on any review copy.
 
-**Critical failure.** The issuer destroys evidence during an open appeal or keeps assessment recordings beyond the disposal deadline.
+- (a) The issuer shall scope evidence capture strictly to artifacts required for grading, quality audit, and appeal review, excluding unrelated personal data and credentials.
+- (b) The issuer shall preserve original assessment records with tamper-evident integrity protection.
+- (c) The issuer shall enforce role-based access restricted to named personnel performing assigned duties and log every view, copy, export, or redaction.
+
+**Verification criteria.** An evidence custody register records artifact origin, UTC collection time, integrity checksum, and custodian, paired with an access log recording identity, timestamp, and justification for every access or redaction event.
+
+**Critical failure.** An original assessment observation is overwritten or altered, or an unredacted assessment record is disclosed to an unauthorized individual.
+
+*References:* KOS-IN.06, KOS-AP.02
+
+## KOS-IN.06 Defined retention and verified disposal of evidence and result records
+
+The issuer shall notify candidates in writing prior to assessment of evidence retention purposes and durations, dispose of raw assessment evidence after the defined retention window, and separately retain the minimal result record without task material throughout the defined review period.
+
+- (a) Prior to assessment, the issuer shall provide written notice in accessible form specifying what evidence will be collected, the purpose of retention, and exact disposal deadlines.
+- (b) The issuer shall retain raw assessment evidence until 90 calendar days after delivery of the result notice or 30 calendar days after closure of the last related appeal, integrity inquiry, or correction, whichever is later, and shall securely delete all originals and copies within 7 calendar days thereafter.
+- (c) Separate from raw task material, the issuer shall retain the minimal result record (decision, dated requirement findings, task variant and rubric versions, and assessor references, excluding raw task artifacts) for the duration of the result's validity interval plus any active appeal, suspension inquiry, or correction window, and for a minimum of 90 calendar days after expiry or final closure of any related review, whichever is later.
+
+**Verification criteria.** A retention and disposal log links active appeals or reviews to hold flags, verifies secure deletion of raw evidence originals and copies within 7 calendar days of deadline expiry, and confirms that the retained minimal result record excludes raw task material.
+
+**Critical failure.** The issuer destroys assessment evidence during an open appeal or correction review, retains raw task recordings beyond the 7 calendar day post-window disposal deadline, or fails to maintain the separated minimal result record across the required review period.
+
+*References:* 2.29, 2.30, KOS-IN.05, KOS-CR.01, KOS-AP.01

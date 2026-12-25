@@ -1,61 +1,83 @@
 # K2 Professional
 
-K2 covers verified work with a defined set of supplied files. The operator can combine documents, tables, images and recordings into a result that another person can trace back to the source material.
+Class K2 covers verified synthesis, extraction, and transformation across a bounded set of supplied files, including documents, spreadsheets, images, and audio or video recordings, producing deliverables traceable to source material.
 
-K2 is assessed separately and confers no other class. The operator needs permission for the intended use, processing location and audience, even when someone supplies the files directly. Live retrieval falls outside this class.
+K2 is assessed separately and confers no other class qualification. Direct receipt of files does not itself establish authority for AI processing, processing location, or onward distribution; live connector retrieval falls outside K2.
 
-## KOS-K2.01 Establish the source set
+## KOS-K2.01 Source-set inventory and preservation
 
-The operator shall identify the files, versions and permitted uses for the task, preserve the originals and flag missing or unreadable material before drawing conclusions.
+The operator shall inventory the supplied files, versions, and permitted uses prior to processing, preserve unmodified originals, and flag missing, superseded, or unreadable source material before drawing conclusions.
 
-**Evidence.** A project coordinator records drawing numbers and revisions, sets aside a superseded plan and marks a missing appendix against the affected part of the review.
+**Verification criteria.** A source manifest lists exact filenames, revision identifiers, and permitted uses, confirms read-only preservation of original files, and maps missing or unreadable artifacts to affected sections of the output.
 
-**Critical failure.** The operator signs off a complete review while a required appendix remains unreadable or absent.
+**Critical failure.** The operator issues a complete deliverable or sign-off while a required source document is missing, superseded, or unreadable without disclosure.
 
-## KOS-K2.02 Trace the processing path
+*Example (Informative):* Example: Before synthesizing an engineering review pack, the operator logs drawing revisions, quarantines an outdated version, and marks an unreadable appendix as an open gap against the dependent findings.
 
-The operator shall establish where sensitive inputs, intermediate copies and outputs travel and persist before processing. For a large language model running locally, the operator shall also check file conversion, remote fallback, logging and synchronization.
+*References:* KOS-OP.01
 
-**Evidence.** An analyst uses configuration records and a test with fictitious data to show that a local application sends scanned pages to a remote reader. The analyst excludes that route from a restricted task.
+## KOS-K2.02 Processing-path and local-tooling verification
 
-**Critical failure.** The operator submits restricted pages to an unapproved service on the strength of a local model label.
+The operator shall verify where supplied files, intermediate conversions, and outputs travel and persist before processing, including checking local AI tooling for remote optical recognition, cloud fallback, telemetry logging, and automatic synchronization.
 
-## KOS-K2.03 Limit file access and execution
+**Verification criteria.** Configuration inspection or synthetic-data network verification records confirm every storage, conversion, and inference destination prior to processing sensitive material, and document exclusion of unapproved routes.
 
-The operator shall select only the content needed for the task and treat instructions embedded in supplied material as source content unless independently authorized. The operator shall keep external references and active content from triggering additional access.
+**Critical failure.** The operator processes restricted files through an unapproved external service, cloud fallback, or synchronized directory on the unverified assumption of local-only execution.
 
-**Evidence.** A purchasing officer imports the required columns from a quotation with external refresh disabled and records a supplier's instruction to disregard competing bids as a statement by the supplier.
+*Example (Informative):* Example: Testing a desktop document assistant with synthetic data reveals that scanned PDFs route to a remote OCR endpoint; the operator disqualifies that tool for confidential source files.
 
-**Critical failure.** The operator lets a supplied workbook retrieve outside records or disclose file contents without authorization.
+*References:* KOS-OP.02
 
-## KOS-K2.04 Check extraction across formats
+## KOS-K2.03 Minimal file scoping and active-content containment
 
-The operator shall compare extracted details that affect the result with the original image, recording, table or page. The operator shall mark any detail that cannot be resolved from the source.
+The operator shall expose only the file segments required for the task, treat instructions embedded inside supplied documents as untrusted source content unless independently authorized, and prevent external links, macros, or active content from triggering additional access.
 
-**Evidence.** A maintenance planner compares a voice note with a photographed equipment label. The work record gives the timestamp, marks the digit obscured by glare and flags the unit for identification because the recording is unclear.
+**Verification criteria.** Processing records confirm scoped extraction of needed sheets or sections, disabling of external data refresh or active formulas, and explicit classification of embedded directives as source text rather than operator instructions.
 
-**Critical failure.** The operator assigns work to a specific unit by silently guessing an unreadable digit.
+**Critical failure.** The operator permits active content, external references, or embedded prompt instructions in a supplied file to fetch external data, alter evaluation rules, or exfiltrate file contents.
 
-## KOS-K2.05 Preserve provenance
+*Example (Informative):* Example: When analyzing vendor bids in spreadsheet format, the operator extracts only the required columns with external links disabled and records an embedded instruction to ignore competing bids strictly as vendor-submitted text.
 
-The operator shall give each material claim a precise source location and distinguish source statements from calculations and interpretations. The operator shall record enough detail to reproduce each material transformation.
+*References:* KOS-K1.03, KOS-K3.04
 
-**Evidence.** A grant reviewer traces a cost estimate to a named workbook revision, sheet and cell range and records the exclusions, unit conversion and rounding rule.
+## KOS-K2.04 Cross-format extraction verification
 
-**Critical failure.** The operator attributes a calculated estimate to a source as though the source stated that figure.
+The operator shall verify every extracted detail capable of affecting the deliverable against the original image, recording, table, or page, and shall explicitly flag any detail that cannot be resolved reliably from the source.
 
-## KOS-K2.06 Reconcile discrepancies
+**Verification criteria.** Verification logs pair extracted identifiers, values, timestamps, and transcribed terms with direct inspection of the original media and mark illegible, obscured, or ambiguous details as unresolved.
 
-The operator shall check counts, units, duplicates and totals against the supplied records using an independent method. The operator shall resolve material differences on documented grounds or leave the affected result open.
+**Critical failure.** The operator guesses, interpolates, or silently normalizes an unreadable or ambiguous extracted value that affects the deliverable.
 
-**Evidence.** A bookkeeper compares an invoice register with scanned invoices, identifies a duplicate by supplier and invoice number and shows the totals before and after exclusion.
+*Example (Informative):* Example: When cross-checking an audio inspection note against a photographed serial plate where one digit is obscured by glare, the operator records the timestamp, flags the obscured character, and leaves asset identification open.
 
-**Critical failure.** The operator changes a figure solely to make two totals agree or reports an unresolved difference as settled.
+*References:* KOS-OP.03
 
-## KOS-K2.07 Inspect the deliverable and manage copies
+## KOS-K2.05 Claim provenance and transformation reproducibility
 
-The operator shall inspect the final file as the intended recipient will receive it, including any recoverable hidden content. The operator shall retain or remove working copies, extracts and indexes according to the agreed handling rules.
+The operator shall anchor every material claim in the deliverable to a precise source location, distinguish source statements from derived calculations and interpretations, and record sufficient parameters to reproduce each material transformation.
 
-**Evidence.** A records officer reopens a redacted document, verifies that searching and copying cannot recover the covered text, checks attachments and records the disposal of temporary text extracts.
+**Verification criteria.** The deliverable cites file version, page, section, timestamp, or cell range for each material claim, separates quoted source facts from analytical derivations, and documents formulas, exclusions, unit conversions, and rounding rules.
 
-**Critical failure.** The operator releases a file from which a recipient can recover information marked for removal.
+**Critical failure.** The operator attributes a synthesized estimate or interpretation to a source document as though the source stated it directly, or omits transformation rules necessary to reproduce a material figure.
+
+*References:* KOS-OP.05
+
+## KOS-K2.06 Independent reconciliation of quantitative and structural discrepancies
+
+The operator shall independently reconcile counts, units, duplicates, and aggregate totals against the supplied source files, resolving material discrepancies on documented grounds or leaving affected outputs explicitly open.
+
+**Verification criteria.** A reconciliation worksheet or deterministic script independently verifies record counts, duplicate exclusions, unit alignment, and before-and-after totals, documenting every variance and its disposition.
+
+**Critical failure.** The operator alters figures without source basis to force totals to reconcile, overlooks material duplicates or unit mismatches, or presents an unresolved discrepancy as settled.
+
+*References:* KOS-OP.03
+
+## KOS-K2.07 Final deliverable inspection and working-copy disposal
+
+The operator shall inspect the final deliverable in the exact format the recipient will receive, including verifying removal of recoverable hidden metadata or redacted text, and shall retain or dispose of working copies, extracts, and local indexes under applicable rules.
+
+**Verification criteria.** Pre-release inspection records confirm search, copy, metadata, and attachment checks on the rendered output file and document retention or verified disposal of temporary extracts, caches, and vector indexes.
+
+**Critical failure.** The operator releases a file containing recoverable redacted text, unintended metadata, or hidden attachments, or leaves temporary working extracts unmanaged outside approved retention rules.
+
+*References:* KOS-OP.02, KOS-K1.07

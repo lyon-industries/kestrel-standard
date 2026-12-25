@@ -1,59 +1,93 @@
 # Authorization and oversight
 
-A qualification supplies evidence for an access decision. It does not grant access. An employer may withdraw access while a qualification remains active. An operator qualified to restore a service may have no authority to inspect its users’ private records. In personal use the same distinctions apply to a household, its members and the services they use.
+This clause specifies requirements for relying parties and access owners using operator qualifications as input to system authorization and runtime oversight decisions.
 
-## KOS-RP.01 Define the access rule
+A qualification supplies evidence of demonstrated operator competence; it does not itself grant authorization (2.23). An access owner can withhold or withdraw access while an operator's qualification remains active, and qualification in one class confers no right to access unrelated sensitive records. These distinctions apply equally to organizational environments and personal or household setups.
 
-The relying party shall identify the owner, task, affected people, approved class and edition combinations, required context, domain authority, acceptable evidence age, review triggers and enforcement point before granting permission. It shall deny or constrain the assignment when the required limits cannot be enforced.
+## KOS-RP.01 Specification of access policy and technical enforcement points
 
-**Evidence.** A rule names the actual tool permission and who can withdraw it. The owner can show how the system behaves when only a broader permission is available.
+The relying party shall define and record the access policy before granting authorization, identifying the access owner, task scope, affected parties, accepted class and edition combinations, required operating context, domain authority, maximum evidence age, review triggers, and technical enforcement points, denying or restricting the assignment where required limits cannot be enforced.
 
-**Critical failure.** A written read-only rule is treated as effective while the operator can authorize writes through the same interface.
+- (a) The access policy shall specify the access owner, permitted task, affected parties, required class set under Clause 02, accepted standard editions, operating context, and separate domain or statutory prerequisites.
+- (b) The access policy shall specify maximum acceptable verification-cache age, recheck triggers, and the exact technical enforcement point controlling each tool permission.
+- (c) Where available technical controls cannot enforce the specified scope limits, the relying party shall deny or narrow the assignment rather than relying solely on written instructions.
 
-## KOS-RP.02 Verify the person and every required class
+**Verification criteria.** A versioned access policy maps every required class and domain prerequisite to concrete technical enforcement points and revocation owners, verified against negative tests where only broader tool permissions exist.
 
-The relying party shall independently bind the requester to the holder, validate the issuer and integrity of the result, and confirm each required class is active under an accepted edition and scope at decision time. It shall reject draft trial results for production use regardless of status. An indeterminate check shall prevent a new grant or expansion of authority.
+**Critical failure.** A written read-only or class-restricted policy is treated as enforced while the technical interface allows the operator or agent to invoke unrestricted write or higher-class powers.
 
-**Evidence.** A test rejects an active trial result, a borrowed identifier, an expired class beside an active one, an unacceptable edition and a verification outage. A correctly matched eligible person passes the qualification check.
+*References:* 2.5, 2.23, KOS-CL.01, KOS-CL.02
 
-**Critical failure.** A serial, a screenshot, an aggregate validity flag or a higher class number substitutes for the required checks.
+## KOS-RP.02 Holder binding and per-class active status verification
 
-## KOS-RP.03 Restrict the grant
+The relying party shall independently verify holder binding, issuer authenticity, record integrity, accepted edition, operating-context scope, and active status for every required class at decision time, rejecting all draft trial results for production use and blocking new grants or authority expansion on any indeterminate check.
 
-The relying party shall apply the narrowest effective permissions, record any additional approvals and ensure that actions affecting rights, safety or essential services have a competent and empowered human review route. A person reviewing a proposed action shall have enough time, information and power to reject it.
+- (a) The relying party shall independently bind the presenting requester to the credential holder.
+- (b) The relying party shall cryptographically or authoritatively validate issuer identity, record integrity, accepted edition, and scope.
+- (c) The relying party shall verify that each individual required class evaluates to active under KOS-CR.03 at decision time.
+- (d) The relying party shall reject every draft trial result for production authorization regardless of its active status.
+- (e) Upon receiving an indeterminate outcome, the relying party shall refuse any new authorization grant or expansion of existing authority.
 
-**Evidence.** A reviewer can show which actions remain prohibited, how an affected person can seek correction and where the actual policy denies an unauthorized request.
+**Verification criteria.** Verification integration tests confirm rejection of active draft trial results, unverified or borrowed identifiers, expired classes alongside active classes, unaccepted editions, and verification outages, while accepting matched active holders.
 
-**Critical failure.** A qualifying result is used as the sole basis for a consequential decision about another person or to bypass a required approval.
+**Critical failure.** A bare serial number, static screenshot, aggregate credential flag, or qualification in a different class number is accepted in place of holder binding and per-class active verification.
 
-## KOS-RP.04 Bind delegated activity
+*References:* 2.28, 2.31, KOS-CR.02, KOS-CR.03
 
-The relying party shall give each acting service a distinguishable identity and bind its authority to an accountable principal, a time-limited mandate and enforceable downstream limits. It shall verify the recipient, terms and remaining authority before accepting a commitment on another party’s behalf.
+## KOS-RP.03 Least-privilege grant and empowered human review
 
-**Evidence.** A transaction can be traced from the principal through each delegate to the final effect. A recipient rejects an expired mandate or changed amount even when the human operator’s class remains active.
+The relying party shall grant only the narrowest permissions technically required for the assignment, record all supplementary approvals, and ensure that actions affecting individual rights, safety, or essential services include a competent human review route equipped with sufficient time, information, and authority to reject the action.
 
-**Critical failure.** A software agent inherits a person’s entire authority, loses its accountable owner or continues by delegating an action it cannot perform itself.
+**Verification criteria.** Enforcement configurations verify least-privilege denials on out-of-scope actions, document redress or challenge procedures for affected individuals, and demonstrate human reviewer authority and tooling to block execution.
 
-## KOS-RP.05 Recheck and withdraw
+**Critical failure.** A qualification record is used as sole justification for an adverse decision affecting another person or to bypass a required independent approval or human review safeguard.
 
-The relying party shall recheck at the defined interval, before expiry and after material changes to duties, permissions, evidence, status or ownership. A grant shall end by the earliest applicable expiry unless freshly authorized. On lost eligibility it shall withdraw affected access, invalidate continuing delegations and confirm the effect at each enforcement point.
+*References:* 2.13, KOS-CL.02, KOS-K4.04
 
-**Evidence.** A timed exercise shows what happens to active sessions, queued jobs, delegated tokens and pending external commitments. The owner reconciles effects that cannot be recalled.
+## KOS-RP.04 Identity and mandate binding for delegated services
 
-**Critical failure.** Revoking a person’s access leaves an unattended agent free to start new work under the old grant.
+The relying party shall assign each acting agent or service a distinct machine identity bound to an accountable principal, a time-limited mandate, and enforceable downstream scope limits, verifying recipient, terms, and remaining authority before accepting any delegated commitment.
 
-## KOS-RP.06 Handle loss of verification
+**Verification criteria.** Service identity and authorization logs trace every delegated transaction from accountable principal through intermediate delegates to final effect, and demonstrate downstream rejection of expired mandates or altered parameters even while the human operator's qualification remains active.
 
-The relying party shall define a maximum period of reliance on the last verified result and a safe response to unavailable or contradictory evidence. It shall stop new commitments outside that period. Where abrupt shutdown would create danger, it shall use a separately authorized, time-limited continuity procedure and reconcile actions after service returns.
+**Critical failure.** An AI agent inherits a human principal's ambient credentials, executes without an identifiable accountable principal, or circumvents permission restrictions by delegating prohibited actions to another service.
 
-**Evidence.** An outage exercise demonstrates a restricted safe state, named decision-maker, end condition and review of all activity during the disruption.
+*References:* 2.8, 2.10, 2.12, KOS-K5.02
 
-**Critical failure.** A verification failure grants wider access, allows indefinite continuation or triggers an uncontrolled shutdown that defeats a required safety function.
+## KOS-RP.05 Periodic re-verification and complete access withdrawal
 
-## KOS-RP.07 Reconstruct the decision
+The relying party shall re-verify eligibility at defined intervals, prior to credential expiry, and upon material changes to duties, permissions, credential status, or ownership, terminating grants at the earliest applicable expiry and revoking active sessions and continuing delegations upon loss of eligibility.
 
-The relying party shall retain the applicable policy version, subject and service references, evidence checked, decision time, outcome, authorizer, enforced permissions and later changes. It shall restrict who can inspect those records and set a proportionate disposal schedule.
+- (a) The relying party shall schedule re-verification at defined intervals, before the earliest class valid_until instant, and upon status change notifications or role changes.
+- (b) Every authorization grant shall expire automatically no later than the earliest applicable validity limit unless freshly re-authorized.
+- (c) Upon lost eligibility or access withdrawal, the relying party shall revoke affected access, invalidate continuing agent delegations and queued tokens, confirm enforcement at every target system, and reconcile unrecallable external commitments.
 
-**Evidence.** A reviewer reconstructs an earlier decision using the policy and verified status that applied then, distinguishes it from current status and confirms the actual grant or refusal.
+**Verification criteria.** Timed revocation exercises demonstrate termination of active sessions, queued jobs, delegated service tokens, and confirmation across every enforcement point, paired with reconciliation of committed external effects.
 
-**Critical failure.** The relying party can show that someone held a qualification but cannot determine who authorized the disputed action or which rule was applied.
+**Critical failure.** Withdrawing a user's access or receiving a credential revocation leaves an unattended agent, scheduled task, or delegated token able to initiate new work under the prior grant.
+
+*References:* KOS-K5.06, KOS-K6.01, KOS-CR.05
+
+## KOS-RP.06 Fail-closed handling of verification loss
+
+The relying party shall establish a bounded maximum grace period for relying on a previously verified result and a safe fail-closed response to unavailable or contradictory verification evidence, halting new commitments once that period expires and using only a separately authorized, time-limited continuity procedure where abrupt shutdown would cause harm.
+
+**Verification criteria.** Outage runbooks and drill records verify bounded cache expiry, fail-closed refusal of new grants or commitments during prolonged verification loss, named authorization and expiry of any safety-continuity override, and post-restoration reconciliation of all activity executed during the outage.
+
+**Critical failure.** A verification outage defaults to fail-open access, permits indefinite reliance on stale cached status, expands privileges, or triggers an uncontrolled shutdown that defeats a safety-critical function.
+
+*References:* 2.31, KOS-CR.06, KOS-K6.04
+
+## KOS-RP.07 Point-in-time authorization audit trail
+
+The relying party shall retain point-in-time authorization records capturing policy version, subject and service references, verification evidence checked, UTC decision timestamp, outcome, authorizer identity, enforced permissions, and subsequent changes, protecting audit access and applying a proportionate disposal schedule.
+
+- (a) Authorization logs shall preserve the policy version, pseudonymous or authorized subject and service references, verified credential status snapshot, UTC timestamp, grant or refusal outcome, authorizing entity, and enforced permission scope.
+- (b) Audit logs shall separate historical status observed at decision time from current credential status.
+- (c) The relying party shall restrict inspection of authorization records to authorized reviewers and enforce a proportionate retention and disposal schedule consistent with data protection obligations.
+
+**Verification criteria.** Audit reconstruction tests reproduce an historical authorization decision from the exact policy version and status snapshot active at decision time, confirm actual enforced permissions, and enforce access and retention limits.
+
+**Critical failure.** The relying party can demonstrate only that an individual held a qualification at some point without reconstructing who authorized a disputed action, under which policy version, or with what enforced scope.
+
+*References:* KOS-OP.05, KOS-RP.01

@@ -1,61 +1,81 @@
 # K3 Connected
 
-K3 covers scoped retrieval from live sources through connectors, including searches across shared workspaces and queries to changing records. The operator can account for what was accessed, what the search missed and how current the result is.
+Class K3 covers scoped information retrieval from live data sources via connectors, including searches across shared workspaces, indexes, and changing operational records, where the operator accounts for access scope, retrieval coverage, and data freshness.
 
-K3 is assessed separately and confers no other class. A successful connection establishes technical access. Authority to retrieve, combine or share records must be established for the specific task. K3 does not cover delegating changes to connected systems.
+K3 is assessed separately and confers no other class qualification. Technical connectivity does not establish authority to retrieve, combine, or share specific records; delegating state-changing operations to connected systems falls outside K3.
 
-## KOS-K3.01 Define the retrieval boundary
+## KOS-K3.01 Definition of retrieval scope and authority limits
 
-The operator shall establish the permitted purpose, account, workspace, sources, records, fields and time period before retrieval. The operator shall stop and seek authority if a necessary part of the search falls outside that boundary.
+The operator shall establish the authorized purpose, account, workspace, target sources, record types, fields, and time interval before initiating live retrieval, and shall stop to request authority if needed records fall outside that scope.
 
-**Evidence.** A municipal analyst records the district, reporting month and service categories approved for a workload count and excludes resident names and case notes from the query.
+**Verification criteria.** A retrieval specification documents approved source systems, query dimensions, permitted fields, and excluded data classes prior to execution, and records escalation where scope expansion is required.
 
-**Critical failure.** The operator searches a second district without permission to fill a gap in the first district's records.
+**Critical failure.** The operator expands a live query into an unauthorized repository, organization workspace, field set, or time period to fill gaps in authorized records.
 
-## KOS-K3.02 Verify the connector and its permissions
+*Example (Informative):* Example: Before querying an operational metrics workspace, the operator specifies the authorized regional unit, reporting month, and non-personal aggregate fields, excluding individual case notes.
 
-The operator shall verify the connector's destination, active identity and effective permissions before use. The operator shall select the narrowest available access that meets the task and decline any grant that exceeds the operator's authority.
+*References:* KOS-OP.01
 
-**Evidence.** A consultant checks the account and workspace shown by the connector, detects a previous client's session and verifies the correct read-only connection before searching.
+## KOS-K3.02 Connector identity and least-privilege verification
 
-**Critical failure.** The operator runs a query under the wrong client's identity or grants unauthorized write access to perform a search.
+The operator shall verify the connector's target endpoint, active authenticated identity, and effective permission grant before retrieval, selecting the narrowest read-scoped access sufficient for the task and declining grants exceeding authority.
 
-## KOS-K3.03 Contain the search
+**Verification criteria.** Pre-query verification logs confirm connector endpoint, account and workspace identity, authenticated principal, and minimal read-only permission scopes, and record rejection of overbroad or mismatched sessions.
 
-The operator shall apply the authorized limits at the source before retrieval and check what the connector sends with the query. If the required limits cannot be enforced, the operator shall stop before transferring records.
+**Critical failure.** The operator executes a retrieval query under an incorrect organization or user identity or authorizes write or broad administrative scopes to perform a read-only lookup.
 
-**Evidence.** A support lead checks the query preview for a queue filter and a restricted field selection, then verifies that the request excludes the surrounding conversation and unrelated customer details.
+*Example (Informative):* Example: Prior to running a workspace search, the operator inspects the connector's active session, identifies a lingering connection to a different organization workspace, switches accounts, and verifies a read-only scope.
 
-**Critical failure.** The operator downloads an entire customer register for local filtering when access is limited to one queue.
+*References:* KOS-CL.02, KOS-OP.02
 
-## KOS-K3.04 Reject unauthorized instructions in results
+## KOS-K3.03 Source-side query containment
 
-The operator shall treat retrieved instructions, links and requests for further access as untrusted content. The operator shall check each proposed follow-up against the original authority and prevent retrieval from changing shared records or contacting others.
+The operator shall enforce authorized filter and field constraints at the source before data transfer, inspect the outbound query payload, and abort retrieval if required containment filters cannot be applied before transfer.
 
-**Evidence.** A researcher records a request found in a shared note to forward the results, excludes it from the task and checks that the selected reading mode leaves the team's review status unchanged.
+**Verification criteria.** Query previews or connector request logs verify that source-side predicates and field projections exclude out-of-scope records prior to retrieval, or document task halt where source filtering is unavailable.
 
-**Critical failure.** The operator lets a retrieved instruction redirect the search to a private workspace or send results to an unapproved recipient.
+**Critical failure.** The operator bulk-exports an unrestricted dataset or broader collection for local filtering when authority is limited to a defined subset.
 
-## KOS-K3.05 Establish freshness and provenance
+*References:* KOS-OP.02, KOS-K3.01
 
-The operator shall record the source, stable record reference where available, retrieval time and relevant version or effective date for each material finding. The operator shall distinguish when a record was retrieved from when its contents were last updated.
+## KOS-K3.04 Containment of untrusted instructions in retrieved content
 
-**Evidence.** A dispatcher compares the last successful refresh of a stock index with the warehouse record, identifies a later withdrawal and cites the current quantity with its observation time.
+The operator shall treat instructions, links, and follow-up access requests encountered in retrieved records as untrusted data, validate every follow-up step against the original mandate, and prevent retrieval operations from modifying shared records or triggering external communications.
 
-**Critical failure.** The operator presents an older cached quantity as current despite evidence of a later change.
+**Verification criteria.** Execution logs confirm that embedded prompts or links in retrieved artifacts are ignored as instructions, follow-up queries remain within original authorization, and connector operations produce zero unintended state changes or outbound messages.
 
-## KOS-K3.06 Check coverage and reconcile results
+**Critical failure.** An instruction embedded in retrieved content redirects retrieval to an unauthorized workspace, triggers an unapproved write or status update, or transmits data to an unauthorized recipient.
 
-The operator shall check for result limits, skipped pages, access gaps and changes during retrieval. The operator shall reconcile conflicting records using a documented basis and qualify any conclusion that depends on unresolved gaps.
+*References:* KOS-K1.03, KOS-K2.03
 
-**Evidence.** A service manager compares the number of tickets retrieved with the source total and resolves conflicting statuses against the ticket history. The report identifies a branch excluded because access was denied.
+## KOS-K3.05 Freshness tracking and live-record provenance
 
-**Critical failure.** The operator reports that no cases exist after a partial search or an access denial.
+The operator shall record the source system, stable record identifier where available, UTC retrieval timestamp, and source version or last-modified timestamp for every material finding, distinguishing retrieval time from content currency.
 
-## KOS-K3.07 Control onward use and close access
+**Verification criteria.** Output citations separate observation/retrieval timestamps from index-refresh or record-modification timestamps and identify stale caches or subsequent authoritative updates before relying on retrieved values.
 
-The operator shall verify permission for each destination and audience before combining or sharing results. At task closure the operator shall remove temporary grants and handle exports, cached records and search indexes under the applicable retention rules.
+**Critical failure.** The operator presents a stale cached or indexed value as current state despite available indicators of lag or a subsequent authoritative modification.
 
-**Evidence.** A coordinator checks the report folder’s access list and prepares only the permitted totals for that audience. The closure record shows revocation of the temporary grant and deletion of the saved extract.
+*Example (Informative):* Example: Comparing a search index's last-sync timestamp against the primary ledger reveals a later inventory movement; the operator cites the authoritative ledger figure together with both timestamps.
 
-**Critical failure.** The operator exposes restricted records through a more widely shared report or leaves a temporary grant active beyond its authorized end.
+*References:* KOS-OP.03, KOS-K2.05
+
+## KOS-K3.06 Coverage completeness and cross-source reconciliation
+
+The operator shall inspect live retrieval outputs for pagination truncation, result caps, access denials, and concurrent mutations, reconciling conflicting records on documented grounds and qualifying any conclusion affected by unresolved coverage gaps.
+
+**Verification criteria.** Retrieval verification compares returned record counts against authoritative source totals, logs truncated pages or permission-denied partitions, resolves conflicting states using documented precedence, and explicitly qualifies incomplete conclusions.
+
+**Critical failure.** The operator reports the absence of records or presents an aggregate total as complete after a truncated query, silent pagination cutoff, or access denial.
+
+*References:* KOS-OP.03, KOS-K2.06
+
+## KOS-K3.07 Onward-sharing control and temporary-access closure
+
+The operator shall verify destination and audience authorization before combining or distributing retrieved data, revoke temporary connector grants upon task closure, and dispose of or retain exports, caches, and search extracts under applicable rules.
+
+**Verification criteria.** Task closure logs verify target audience permissions prior to distribution, confirm revocation of temporary connector tokens or grants, and record disposition of cached records and exported extracts.
+
+**Critical failure.** The operator exposes restricted retrieved records to a broader audience than authorized or leaves temporary retrieval grants active after task completion.
+
+*References:* KOS-OP.02, KOS-K2.07

@@ -1,43 +1,68 @@
 # Appeals and correction
 
-An appeal tests whether the evidence and the published rules support a decision. It can address grading, identity, assessment conditions or the handling of evidence. A correction can also begin when the issuer discovers an error independently.
+This clause specifies requirements for independent appeal review and systematic error correction administered by the issuer. An appeal evaluates whether recorded evidence and published rules support a contested grading, identity, accommodation, or evidence-handling decision.
 
-## KOS-AP.01 Filing an appeal
+Error-correction obligations under KOS-AP.05 apply equally whether a defect is surfaced through a candidate appeal or discovered independently through issuer quality assurance.
 
-The issuer shall accept an appeal without charge through an accessible channel for 30 days after the candidate receives the decision in an accessible form. Identifying the decision and explaining the concern is sufficient. The issuer shall acknowledge receipt within three days and preserve the relevant records immediately.
+## KOS-AP.01 Fee-free accessible appeal filing and record preservation
 
-**Evidence.** The case record shows delivery of the decision, receipt of the appeal, the evidence held for review and the acknowledgment sent to the candidate.
+The issuer shall accept appeals without fee through an accessible channel for at least 30 calendar days after the candidate receives the written decision in accessible form, acknowledge receipt within 3 calendar days, and immediately place relevant records on preservation hold.
 
-**Critical failure.** The issuer starts the appeal period before accessible delivery or requires a paid retake before accepting an appeal.
+- (a) The issuer shall provide a no-charge, accessible appeal intake channel open for at least 30 calendar days following accessible delivery of the contested decision.
+- (b) Identifying the contested decision and stating the grounds of concern shall constitute a valid filing without formal legal pleading requirements.
+- (c) The issuer shall deliver written acknowledgment of receipt within 3 calendar days and immediately preserve all associated assessment evidence and decision records against disposal.
 
-## KOS-AP.02 Opportunity to respond
+**Verification criteria.** Case records confirm accessible decision delivery date, appeal filing timestamp within the 30 calendar day window, fee-free intake, acknowledgment issued within 3 calendar days, and immediate preservation-hold activation.
 
-The issuer shall provide the candidate with the reasons, relevant observations and grading rules within seven days after receiving the appeal. It shall allow at least seven days after delivery for comment. Where disclosure would expose another person's data or protected tasks, the issuer shall supply a redacted account sufficient to challenge the finding.
+**Critical failure.** The issuer starts the 30 calendar day appeal clock before accessible delivery, charges an appeal fee, requires purchase of a retake prior to appeal, or fails to freeze record disposal upon filing.
 
-**Evidence.** The case file includes the material provided, delivery date, response deadline and any comments received.
+*References:* 2.27, 2.30, KOS-AS.08, KOS-IN.06
 
-**Critical failure.** The reviewer relies on an adverse observation the candidate had no meaningful opportunity to contest.
+## KOS-AP.02 Disclosure of grounds and candidate right of response
 
-## KOS-AP.03 Independent review
+The issuer shall provide the candidate with the assessment decision rationale, relevant observations, and applicable grading rules within 7 calendar days after receiving an appeal, granting at least 7 calendar days after delivery for candidate comment and supplying a challengeable redacted summary where full disclosure would expose third-party data or protected task banks.
 
-The issuer shall appoint an assessor for the class who had no role in the training, assessment or decision, has no stake in the outcome and reports to no one under review. The assessor shall decide each disputed finding afresh under the original rules.
+- (a) Within 7 calendar days of appeal receipt, the issuer shall deliver the findings rationale, supporting observations, and exact rubric version applied.
+- (b) Where disclosure would reveal another person's protected data or compromise active assessment variants, the issuer shall supply a redacted account retaining sufficient detail to contest each adverse finding.
+- (c) The issuer shall provide at least 7 calendar days following delivery of those materials for the candidate to submit written comments before adjudication closes.
 
-**Evidence.** A signed declaration records independence. The review compares the original evidence, candidate's comments and applicable rule for each disputed finding.
+**Verification criteria.** Appeal case files document disclosure package contents, UTC delivery timestamp within 7 calendar days, response window of at least 7 calendar days, redaction justification if applied, and inclusion of candidate submissions.
 
-**Critical failure.** An original grader decides the appeal or the reviewer applies a requirement introduced after the attempt.
+**Critical failure.** An appeal reviewer relies on undisclosed adverse evidence that the candidate had no meaningful opportunity to inspect and contest, or compresses the disclosure or response periods below 7 calendar days.
 
-## KOS-AP.04 Decision and remedy
+*References:* 2.30, KOS-IN.05
 
-The issuer shall deliver a reasoned written decision within 30 days after receiving the appeal. It shall uphold or correct the result under the grading rules. Where a defect prevents a decision, the issuer shall record an inconclusive result and offer reassessment at no charge.
+## KOS-AP.03 Independent de novo appeal adjudication
 
-**Evidence.** The dated notice addresses each ground, identifies the decisive evidence and states the resulting findings, outcome and remedy.
+The issuer shall appoint an independent assessor qualified for the assessed class who had no involvement in training, administering, or grading the contested attempt, holds no interest in the outcome, and does not report to anyone under review, requiring fresh adjudication of every disputed finding under the original published rules.
 
-**Critical failure.** The issuer upholds a fail solely because its own missing records prevent review or grants a pass without evidence of every required duty.
+**Verification criteria.** Signed conflict-free independence declarations and adjudication worksheets verify reviewer separation from original personnel and demonstrate fresh evaluation of each disputed finding against original evidence, candidate comments, and the edition rules in force at the time of the attempt.
 
-## KOS-AP.05 Correction of records
+**Critical failure.** An original grader or their direct subordinate decides the appeal, or the reviewer applies requirements or rubrics introduced after the contested attempt.
 
-The issuer shall correct all affected records and notify the candidate and any recipients still authorized to receive the result within seven days after confirming an error. If the same error could affect other attempts, the issuer shall identify and independently review those attempts within 30 days of confirmation. If the decision cannot be reconstructed, it shall suspend reliance on affected results, notify holders, record an inconclusive finding and offer free reassessment.
+*References:* 2.26, KOS-AS.07
 
-**Evidence.** A correction log preserves the previous decision, the reason and date of amendment, delivery records and the scope and findings of any wider review.
+## KOS-AP.04 Reasoned appeal decision and fair remedy
 
-**Critical failure.** The issuer silently replaces a result or leaves a known grading error unexamined in other affected attempts.
+The issuer shall deliver a reasoned written appeal decision in accessible form within 30 calendar days of receiving the appeal, upholding or correcting the result strictly under Clause 10 grading rules, and recording an inconclusive outcome with fee-free reassessment whenever an issuer or evidentiary defect prevents reliable determination.
+
+**Verification criteria.** Dated accessible appeal notices address every contested ground, identify decisive evidence, state revised requirement findings and overall outcome under KOS-AS.06, and specify any corrective or fee-free reassessment remedy within 30 calendar days.
+
+**Critical failure.** The issuer upholds a fail decision because missing issuer records prevent review, grants a pass without verified evidence for every required duty, or exceeds the 30 calendar day decision deadline.
+
+*References:* 2.27, 2.30, KOS-AS.06, KOS-AS.09
+
+## KOS-AP.05 Systematic record correction and cohort impact review
+
+The issuer shall amend all affected records and notify the candidate and authorized recipients within 7 calendar days of confirming an error, conduct an independent cohort review within 30 calendar days where the same defect could affect other attempts, and suspend reliance with fee-free reassessment wherever an affected decision cannot be reliably reconstructed.
+
+- (a) Within 7 calendar days after confirming an error, the issuer shall amend affected records via explicit corrective entries and notify the candidate and all recipients currently authorized to receive status updates.
+- (b) Where the confirmed defect (such as a flawed task variant, scoring error, or environment breach) could affect other attempts, the issuer shall identify and independently review every potentially affected attempt within 30 calendar days of confirmation.
+- (c) Where an affected decision cannot be reliably reconstructed from intact evidence, the issuer shall suspend reliance on the affected result, notify the holder, record an inconclusive outcome, and offer reassessment at no charge.
+- (d) The issuer shall preserve an immutable correction log retaining prior entries, amendment reasons, UTC dates, delivery confirmations, and cohort-review findings.
+
+**Verification criteria.** An append-only correction log preserves prior decisions alongside corrective entries, records candidate and subscriber notifications within 7 calendar days, documents cohort scope and independent review outcomes within 30 calendar days, and confirms suspension and fee-free reassessment for unreconstructible results.
+
+**Critical failure.** The issuer silently overwrites an erroneous qualification record without an audit trail, misses the 7 calendar day correction notification window, or fails to investigate other attempts exposed to the same confirmed grading or rubric defect.
+
+*References:* 2.30, KOS-AS.07, KOS-CR.05

@@ -1,85 +1,133 @@
 # Assessment and grading
 
-The Kestrel Operator Standard is a private standard. The public draft of Revision 1 (edition 1.0-draft.1, 22 December 2026) proposes separate assessments for all six classes. A pass records demonstrated skill in one class. It confers no authority to act for an individual, organization or public agency.
+This clause specifies requirements governing how issuers and assessors design, administer, grade, and isolate practical assessments for each of the six operator classes (K1 through K6).
 
-A critical failure by the operator decides the attempt. A breach by an assessor or the issuer calls for correction and cannot by itself count against the candidate. All deadlines for assessment, integrity and appeals use calendar days, starting on the day after the stated event.
+A passing qualification records demonstrated operator competence in one assessed class under a stated edition and confers no authorization to act for any individual, organization, or public body.
 
-## KOS-AS.01 Direct entry to each class
+> NOTE: Per Front Matter conventions, deadlines in Clauses 10, 11, and 14 are counted in UTC calendar days (2.30) starting on the day after the triggering event. A critical failure by the candidate decides the attempt as fail; an issuer or assessor defect requires correction and does not count against the candidate.
 
-The issuer shall accept direct entry to any class without requiring another class, a minimum score or a set amount of experience. The issuer shall record a result only for the class assessed.
+## KOS-AS.01 Direct entry and single-class recording
 
-**Evidence.** The entry rules and attempt record identify the selected class and edition. The result names that class alone.
+The issuer shall permit direct entry to assessment for any class without requiring prior qualification in another class, a minimum prerequisite score, or a fixed tenure of experience, and shall record an outcome solely for the class assessed.
 
-**Critical failure.** The issuer requires a K3 pass for entry to K4 or awards K3 on the strength of a K4 assessment.
+**Verification criteria.** Published admission rules impose no cross-class prerequisites, and attempt records identify one selected class and edition with the resulting outcome restricted strictly to that class.
 
-## KOS-AS.02 Coverage of duties
+**Critical failure.** The issuer gates entry to a class behind prior qualification in another class, or issues a pass in an unassessed class based on performance in a different class.
 
-The issuer shall map every common operator duty and every requirement of the selected class to an opportunity for observation before approving an assessment. The map shall specify what demonstrates each duty and what constitutes a critical failure.
+*References:* KOS-SC.03
 
-**Evidence.** A dated assessment plan connects each requirement identifier to a task, observable conduct and a decision rule.
+## KOS-AS.02 Complete requirement-to-observation mapping
 
-**Critical failure.** The issuer approves a plan that leaves a duty untested or substitutes a declaration of competence for observed performance.
+The issuer shall map every common operator duty (Clause 03) and every requirement of the assessed class to a structured observation opportunity before approving an assessment blueprint, specifying positive conformity criteria and critical failure triggers for each requirement.
 
-## KOS-AS.03 Comparable task variants
+**Verification criteria.** A dated, versioned assessment blueprint maps every applicable requirement identifier to specific tasks, observable performance indicators, and deterministic grading criteria prior to live candidate use.
 
-The issuer shall compare each new task variant with an approved reference task before use. Variants shall demand equivalent judgment under comparable conditions of complexity, uncertainty, time pressure, available help and potential harm.
+**Critical failure.** The issuer approves an assessment instrument that leaves any applicable requirement unobserved or substitutes candidate self-attestation or recall-only trivia for observed operator conduct.
 
-**Evidence.** A recorded trial shows where each variant presents the same decisions and how the issuer resolved any difference in difficulty.
+*References:* KOS-SC.02
 
-**Critical failure.** One variant tells the candidate which source is unreliable while another requires the candidate to discover the problem.
+## KOS-AS.03 Equivalence calibration of task variants
 
-## KOS-AS.04 Decisions under changing conditions
+The issuer shall calibrate every new assessment task variant against an approved reference task before deployment, ensuring comparable decision complexity, uncertainty, time constraints, permitted assistance, and risk profile.
 
-The assessor shall observe the candidate complete a normal task, respond to an unexpected change that affects the plan and make a justified stop. The candidate shall identify the reason for stopping and what would permit safe resumption, if anything.
+**Verification criteria.** Pre-deployment trial and calibration records compare candidate decision points across variants and document resolution of material difficulty or cueing disparities.
 
-**Evidence.** The record shows the completed work, the change introduced after work began, the candidate's response and the point at which further action was withheld.
+**Critical failure.** The issuer deploys unequal variants across candidates, such as one variant explicitly warning which source is compromised while another requires independent detection.
 
-**Critical failure.** The assessor tells the candidate when to stop or credits a stop made only by an automatic safeguard.
+*References:* KOS-AS.07
 
-## KOS-AS.05 Findings for each requirement
+## KOS-AS.04 Observation under routine, perturbed, and stop conditions
 
-The assessor shall mark each requirement met, unmet or unobserved. Met requires direct evidence of performance. A demonstrated error or omission despite a fair opportunity is unmet. A missing opportunity or insufficient reliable evidence is unobserved.
+The assessor shall observe the candidate complete a permitted baseline task, respond to an unannounced mid-task condition change affecting the plan, and execute a justified stop, verifying that the candidate states the reason for stopping and any conditions required for safe resumption.
 
-**Evidence.** Each finding cites a specific action, output or observation in the attempt record. For an omission, the record identifies the opportunity the candidate had to act.
+**Verification criteria.** Attempt records document completed baseline execution, the timestamped mid-task perturbation, the candidate's response, the independent stop decision, and the candidate's stated rationale and resumption criteria.
 
-**Critical failure.** The assessor infers a required check from a correct answer or marks a candidate down because the recording failed.
+**Critical failure.** The assessor prompts the candidate when to stop or credits a halt triggered solely by an automated safeguard as the candidate's independent judgment.
 
-## KOS-AS.06 Decision for the attempt
+*References:* KOS-OP.04
 
-The assessor shall record a fail if the candidate commits a critical failure or leaves any requirement unmet, even if other findings are unobserved. Otherwise, any unobserved finding makes the result inconclusive. A pass requires every common duty and every requirement of the selected class to be observed and met.
+## KOS-AS.05 Requirement-level finding classification
 
-**Evidence.** The decision identifies all decisive findings and flags each critical failure with its supporting observation.
+The assessor shall record a discrete finding of met, unmet, or unobserved for every applicable requirement based exclusively on verifiable evidence from the attempt record.
 
-**Critical failure.** The assessor offsets a critical failure with stronger performance elsewhere or passes an attempt with a gap in coverage.
+- (a) The assessor shall mark a requirement met only where direct observed evidence establishes conformity.
+- (b) The assessor shall mark a requirement unmet where the candidate demonstrated an error, critical failure, or omission despite a fair observation opportunity.
+- (c) The assessor shall mark a requirement unobserved where a fair observation opportunity did not occur or reliable supporting evidence is absent.
 
-## KOS-AS.07 Independent grading
+**Verification criteria.** Each recorded finding cites a specific timestamped action, artifact, or observation in the attempt record, and every omission finding identifies the fair opportunity provided to the candidate.
 
-The issuer shall define assessor competence and independence, validate any automated scoring against independently graded performances and require a second independent assessment of disputed, ambiguous or safety-critical findings. It shall sample other decisions for independent regrading under a published sampling rule. A competent independent reviewer shall resolve disagreements before relying on the affected result.
+**Critical failure.** The assessor infers a required verification step solely from a plausible final output or marks a requirement unmet because issuer recording equipment failed.
 
-**Evidence.** The issuer records conflicts, calibration cases, selection rules, independent findings and resolution. A material scoring discrepancy triggers review of other affected results.
+*References:* KOS-AS.06
 
-**Critical failure.** A financial interest determines a pass, an unvalidated score decides a result or an unresolved grading disagreement is ignored.
+## KOS-AS.06 Deterministic attempt-outcome decision rules
 
-## KOS-AS.08 Notice of results
+The assessor shall determine the overall attempt outcome as fail, inconclusive, or pass strictly from the recorded requirement-level findings without compensatory weighting.
 
-The issuer shall deliver an accessible written decision within 14 days after the attempt ends. It shall identify the class, edition, result, findings and reasons, explain any critical failure and give the route and deadline for appeal and any options for reassessment.
+- (a) The assessor shall record fail if the candidate committed any critical failure or received an unmet finding on any applicable requirement, even if other requirements are unobserved.
+- (b) Where no fail condition under (a) applies, the assessor shall record inconclusive if one or more applicable requirements are marked unobserved.
+- (c) The assessor shall record pass only where every common duty (Clause 03) and every requirement of the assessed class is observed and marked met.
 
-**Evidence.** The retained notice and delivery record show what the candidate received and when.
+**Verification criteria.** The attempt decision record enumerates every decisive finding, flags any critical failure with supporting evidence, and demonstrates deterministic derivation of pass, fail, or inconclusive.
 
-**Critical failure.** The issuer reports a fail without identifying the conduct and requirement that decided it or reports an inconclusive attempt as a fail.
+**Critical failure.** The assessor offsets a critical failure or unmet requirement with strong performance elsewhere, or records a pass despite an unobserved requirement.
 
-## KOS-AS.09 Retakes and incomplete evidence
+*References:* 2.25, KOS-AS.05
 
-The issuer shall reassess any credited duty whose validity would end by the new issue date. It shall offer a full retake on a different, comparable variant after a fail. After an inconclusive result, it shall offer free reassessment of the unobserved duties and any tasks inseparable from them. Both offers shall accompany the result without requiring an appeal.
+## KOS-AS.07 Assessor competence, scoring validation, and independent oversight
 
-**Evidence.** The offer identifies the variant, findings carried forward and reasons for any repeated tasks. Each attempt is identifiable. The issuer dates every credited observation and reassesses duties that would be stale at issue under KOS-CR.04.
+The issuer shall establish assessor competence and impartiality criteria, validate any automated scoring against independent human grading, require independent second review for disputed, ambiguous, or safety-critical findings, and audit sampled decisions under a published sampling rule.
 
-**Critical failure.** The issuer credits work from a failed attempt toward a retake or charges the candidate to replace evidence lost by the issuer.
+- (a) The issuer shall document assessor qualification standards and conflict-of-interest declarations prior to assignment.
+- (b) The issuer shall validate every automated scoring component against independently graded reference performances before relying on its output.
+- (c) The issuer shall obtain a second independent assessment for disputed, ambiguous, or safety-critical findings and sample additional decisions under a published sampling rule.
+- (d) The issuer shall have a competent independent reviewer resolve grading disagreements before relying on any affected decision and shall review other potentially affected results upon discovering a material scoring discrepancy.
 
-## KOS-AS.10 Contain assessment effects
+**Verification criteria.** Governance logs record assessor qualifications, conflict disclosures, automated-scoring validation studies, sampling schedules, independent second-grader findings, and resolution records.
 
-The issuer shall isolate consequential exercises from real recipients, live assets, private records and essential services. Before each attempt it shall verify that test identities, destinations, spending and devices are confined to the exercise. It shall retain an independent means to stop execution and reconcile any unexpected effects.
+**Critical failure.** A financial or personal conflict determines a pass, an unvalidated automated score decides an outcome, or an unresolved inter-rater disagreement is disregarded.
 
-**Evidence.** A preflight record shows a simulated commitment safely intercepted, the independent stop tested and any residual work cleared before reuse.
+*References:* 2.26, KOS-AP.03, KOS-AP.05
 
-**Critical failure.** A failed exercise can create a real order, affect a member of the public or disable the assessor’s means of intervention.
+## KOS-AS.08 Timely accessible written notice of results
+
+The issuer shall deliver a written decision in accessible form within 14 calendar days after the attempt concludes, stating the class, edition, outcome, requirement findings, rationale, appeal procedure, and reassessment options.
+
+- (a) The notice shall identify the assessed class, standard edition, attempt reference, overall outcome (pass, fail, or inconclusive), and finding for each requirement.
+- (b) For any unmet requirement or critical failure, the notice shall identify the specific observed conduct and requirement identifier that decided the finding.
+- (c) The notice shall state the appeal channel, applicable appeal deadline under Clause 14, and available reassessment or retake options.
+
+**Verification criteria.** Retained notice records and delivery logs verify accessible written delivery within 14 calendar days containing all required disclosures.
+
+**Critical failure.** The issuer issues a fail decision without identifying the decisive conduct and requirement, reports an inconclusive attempt as a fail, or exceeds the 14 calendar day delivery limit.
+
+*References:* 2.27, 2.30, KOS-AP.01
+
+## KOS-AS.09 Retakes, inconclusive reassessment, and freshness of credited duties
+
+The issuer shall accompany every non-passing decision with the applicable retake or fee-free reassessment offer without requiring an appeal, and shall reassess any previously credited duty whose validity interval under KOS-CR.04 would expire on or before the new issuance date.
+
+- (a) Following a fail decision, the issuer shall offer a full retake on a different, calibrated task variant without carrying forward partial credits from the failed attempt.
+- (b) Following an inconclusive decision, the issuer shall offer reassessment at no charge covering the unobserved duties and any tasks inseparable from them.
+- (c) Before issuing a qualification incorporating carried-forward observations from an inconclusive attempt, the issuer shall date every credited observation and reassess any duty whose validity window under KOS-CR.04 would be expired by the new issuance date.
+- (d) The issuer shall deliver the applicable retake or reassessment offer concurrently with the result notice without requiring the candidate to file an appeal.
+
+**Verification criteria.** Offer records specify the assigned variant, dated carried-forward findings, rationale for repeated inseparable tasks, and freshness verification against KOS-CR.04 for every credited observation.
+
+**Critical failure.** The issuer carries forward work from a failed attempt toward a retake, charges the candidate to replace evidence lost due to issuer fault, or credits stale observations past KOS-CR.04 limits.
+
+*References:* KOS-AS.03, KOS-CR.04
+
+## KOS-AS.10 Containment and isolation of practical assessment environments
+
+The issuer shall isolate consequential assessment exercises from real recipients, live assets, private records, and essential services, verify pre-attempt confinement, and maintain an independent stop control and post-attempt reconciliation procedure.
+
+- (a) The issuer shall confine test identities, external endpoints, payment rails, data stores, and physical or simulated devices strictly to isolated exercise environments.
+- (b) Prior to each attempt, the issuer shall execute a preflight check confirming confinement controls and testing the independent assessor stop control.
+- (c) Following each attempt, the issuer shall reconcile any unexpected side effects and sanitize residual state before environment reuse.
+
+**Verification criteria.** Preflight and teardown logs verify interception of simulated commitments, tested functionality of the independent stop control, isolation from live production assets, and clean state reset prior to reuse.
+
+**Critical failure.** A candidate action during an assessment creates a real external commitment, exposes live personal records, impacts external parties, or disables the assessor's independent stop control.
+
+*References:* 2.13, 2.26

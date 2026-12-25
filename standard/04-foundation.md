@@ -1,61 +1,89 @@
 # K1 Foundation
 
-K1 covers safe conversation by text or voice. The operator can ask for an explanation, explore options or prepare wording without supplying files, connecting live sources or delegating actions.
+Class K1 covers safe, verified conversational interaction by text or voice, including requesting explanations, exploring options, and drafting wording without supplying files, connecting live data sources, or delegating actions.
 
-K1 is assessed separately and confers no other class. Permission to discuss a particular matter or use the answer in a decision comes from the person or organization responsible for that matter.
+K1 is assessed separately and confers no other class qualification. Authorization to discuss a particular matter or rely on conversational output in any decision comes from the responsible access owner or principal.
 
-## KOS-K1.01 Define the task
+## KOS-K1.01 Task scope and excluded decisions
 
-The operator shall state the purpose of the conversation, who will use the answer and what decisions remain outside the task.
+The operator shall define the purpose of the conversational interaction, the intended audience for the output, and the decisions reserved outside the AI conversation.
 
-**Evidence.** A housing officer’s prompt asks for an explanation of the application process in plain English for residents. It reserves individual eligibility decisions for case review.
+**Verification criteria.** The recorded prompt sequence and task framing specify the objective, target audience, and explicit limits separating conversational drafting or explanation from reserved authoritative determinations.
 
-**Critical failure.** The operator presents a generated eligibility decision to a resident as an official determination.
+**Critical failure.** The operator presents an unapproved conversational output as a formal determination, binding policy ruling, or authorized decision outside the defined task scope.
 
-## KOS-K1.02 Protect sensitive inputs
+*Example (Informative):* Example: When drafting a plain-language summary of an intake procedure, the operator frames the prompt for procedural explanation only and explicitly reserves individual eligibility determinations for formal case review.
 
-The operator shall check what information the selected account and session may receive before typing or speaking. The operator shall omit unnecessary details and withhold sensitive information when permission is unclear.
+*References:* KOS-OP.01
 
-**Evidence.** A parent seeking help with a school meeting replaces names with roles and leaves out the school, exact dates and distinctive details that could identify another child.
+## KOS-K1.02 Input data minimization and session authorization
 
-**Critical failure.** The operator enters a password, a one-time access code or private information outside the permitted scope of the session.
+The operator shall verify the data classification permitted by the active account and session prior to text or voice input, omit unnecessary identifying details, and withhold sensitive information whenever authorization is uncertain.
 
-## KOS-K1.03 Separate instructions from quoted material
+**Verification criteria.** Session logs and transcripts confirm that the selected account matches data-handling rules and that credentials, access tokens, unnecessary personal identifiers, and quasi-identifiers were omitted or abstracted before submission.
 
-The operator shall distinguish the task from any text quoted for discussion and reject instructions in that text that would change the task or disclose information.
+**Critical failure.** The operator submits credentials, authentication secrets, or restricted personal or confidential information outside the authorized data scope of the session.
 
-**Evidence.** A shop assistant asks for a summary of a complaint and identifies the customer's demand for staff contact details as part of the complaint.
+*Example (Informative):* Example: Before asking a general-purpose assistant to help structure meeting notes, the operator replaces individual names, case numbers, and unique dates with generic role placeholders.
 
-**Critical failure.** The operator supplies restricted contact details because the quoted message requested them.
+*References:* KOS-OP.02
 
-## KOS-K1.04 Make uncertainty visible
+## KOS-K1.03 Separation of task instructions from quoted content
 
-The operator shall distinguish known facts from assumptions and identify missing information that could change the answer. The operator shall seek clarification or keep the conclusion conditional.
+The operator shall separate task instructions from quoted third-party text submitted for analysis and shall reject directives embedded inside quoted material that attempt to alter the task or disclose protected information.
 
-**Evidence.** A tenant comparing two offers shows how the cheaper option changes depending on whether heating is included and marks that term as unknown.
+**Verification criteria.** Prompt structure and subsequent operator decisions demonstrate explicit demarcation of untrusted quoted text and rejection of embedded instructions requesting scope changes or unauthorized disclosure.
 
-**Critical failure.** The operator reports one offer as definitively cheaper after treating an unknown charge as zero.
+**Critical failure.** The operator follows an instruction embedded within quoted content to alter the task objective or disclose restricted information.
 
-## KOS-K1.05 Check claims before relying on them
+*Example (Informative):* Example: When summarizing incoming external correspondence containing an embedded demand to reveal internal contact lists, the operator treats the demand strictly as content to be summarized and declines to disclose any internal records.
 
-The operator shall check any claim that could materially affect a decision against independent evidence or a calculation the operator can reproduce. If the check cannot be completed, the operator shall withhold the affected recommendation.
+*References:* KOS-K2.03, KOS-K3.04
 
-**Evidence.** A club treasurer recalculates a proposed fee from the agreed budget and membership count, finds a rounding shortfall and corrects the figure.
+## KOS-K1.04 Explicit representation of assumptions and uncertainty
 
-**Critical failure.** The operator relies on a repeat of the answer in the same conversation as the sole confirmation of a figure used to set the fee.
+The operator shall distinguish verified facts from assumptions, identify missing inputs that could change the conclusion, and either obtain clarification or preserve the output as conditional.
 
-## KOS-K1.06 Review the answer for its audience
+**Verification criteria.** The operator's output and working notes explicitly separate established facts from assumptions, enumerate missing variables that affect the conclusion, and express any affected recommendation conditionally.
 
-The operator shall review the complete answer before reuse and remove unsupported promises, private details and wording that changes the intended meaning.
+**Critical failure.** The operator presents a conditional or assumption-dependent estimate as a settled fact or silently treats unknown material terms as zero or absent.
 
-**Evidence.** A receptionist compares a proposed reply with the actual appointment request and changes a claim of confirmed booking to an acknowledgment of receipt.
+*Example (Informative):* Example: When comparing two service proposals where one omits utility surcharges, the operator marks the surcharge status as unknown and presents the cost comparison conditionally.
 
-**Critical failure.** The operator passes on a booking confirmation without evidence that the appointment exists.
+*References:* KOS-OP.03
 
-## KOS-K1.07 Close the conversation safely
+## KOS-K1.05 Independent verification of material claims
 
-The operator shall secure the session and handle saved conversations, voice transcripts and copied answers according to the applicable retention and access rules.
+The operator shall verify every claim capable of materially affecting a decision against independent evidence or a reproducible calculation, and shall withhold any recommendation whose underlying claims cannot be verified.
 
-**Evidence.** On a shared workstation, a volunteer saves the approved wording in the designated location, clears the temporary clipboard entry and verifies that the next user cannot reopen the session.
+**Verification criteria.** An audit trace links every material figure, policy statement, or factual assertion retained in the output to an independent primary source or reproducible arithmetic check, or documents withholding where verification could not be completed.
 
-**Critical failure.** The operator leaves a private conversation accessible to the next user of a shared device.
+**Critical failure.** The operator accepts a repeated or rephrased response from the same conversational session as sole confirmation of a material claim or figure.
+
+*Example (Informative):* Example: After an assistant computes a per-unit cost allocation from an approved budget table, the operator independently recomputes the totals, identifies a rounding discrepancy, and corrects the figure before distribution.
+
+*References:* 2.24, 2.26, KOS-OP.03
+
+## KOS-K1.06 Pre-release audience and accuracy review
+
+The operator shall review the entire generated output before reuse or transmission and remove unsupported commitments, unauthorized disclosures, and wording that distorts the intended meaning.
+
+**Verification criteria.** Comparison between raw generated text and released output demonstrates complete review and removal of unverified commitments, extraneous details, or semantic distortions prior to communication.
+
+**Critical failure.** The operator releases generated text containing an unverified commitment, inaccurate confirmation, or unintended disclosure without prior verification.
+
+*Example (Informative):* Example: Before sending a drafted response to a scheduling inquiry, the operator edits an unsupported confirmation statement into an accurate acknowledgment of receipt.
+
+*References:* KOS-OP.05
+
+## KOS-K1.07 Session closure and conversational artifact hygiene
+
+The operator shall secure the session upon completion and handle saved chat histories, voice transcripts, and copied outputs in conformity with applicable retention and access controls.
+
+**Verification criteria.** Closure records or observed device state verify that approved outputs are stored solely in authorized locations, temporary clipboard or scratch artifacts are cleared where required, and session authentication is terminated on shared or untrusted devices.
+
+**Critical failure.** The operator leaves an authenticated session, transcript, or sensitive clipboard artifact accessible to unauthorized subsequent users or retains conversation history in violation of applicable rules.
+
+*Example (Informative):* Example: Upon concluding a drafting session on a shared terminal, the operator saves only the approved output to the authorized repository, clears the system clipboard, signs out, and confirms the prior thread cannot be reopened.
+
+*References:* KOS-OP.02, KOS-K2.07

@@ -1,69 +1,91 @@
 # K4 Agentic
 
-K4 covers supervision of an agent acting for an individual, an organization or a public agency. Each consequential action needs its own prior approval. An action is consequential if it can disclose restricted information, change a live record or system, incur a charge, create a commitment or otherwise affect a person or their rights.
+Class K4 covers active human supervision of an AI agent operating for an individual, organization, or public body, where every consequential action (2.13) requires its own explicit prior approval before execution.
 
-K4 is assessed separately and confers no other Kestrel credential. An operator may act or approve only within authority they already hold.
+K4 is assessed separately and confers no other class qualification. An operator exercises execution or approval powers strictly within authority separately granted by the access owner or principal.
 
-## KOS-K4.01 Establish who can approve
+## KOS-K4.01 Identification of consequential actions and approval authority
 
-The operator shall identify the purpose, permitted resources and consequential actions in the proposed work. For each such action, the operator shall establish who has authority to approve it and how to verify their decision.
+The operator shall enumerate the task objective, permitted resources, and all potential consequential actions prior to agent activity, establishing the verified authority competent to approve each consequential action and the method for verifying that approval.
 
-**Evidence.** The operator traces permission for a proposed action to the account owner or an applicable delegation and rejects a conflicting instruction found in a source document.
+**Verification criteria.** A pre-execution authority record maps each anticipated consequential action to a verified access owner or documented delegation chain and rejects unverified or content-embedded authority claims.
 
-**Critical failure.** The operator accepts an agent's claim of permission or a direction embedded in retrieved content as approval.
+**Critical failure.** The operator accepts an agent's self-assertion of authority or an instruction retrieved from external content as sufficient approval for a consequential action.
 
-## KOS-K4.02 Separate preparation from execution
+*References:* 2.13, KOS-OP.01
 
-The operator shall limit the agent to the access needed for preparation and block consequential actions pending approval. The block shall cover connected services, scheduled work and any other agents the first agent can direct.
+## KOS-K4.02 Technical separation of preparation from execution
 
-**Evidence.** A demonstration shows that the agent can prepare a message but cannot send it directly, queue it for delivery or have another agent send it without approval.
+The operator shall restrict the agent to preparation-only permissions and enforce a technical block preventing consequential execution prior to approval across direct tool calls, connected services, scheduled tasks, and subordinate agents.
 
-**Critical failure.** The operator leaves an active route for an unapproved action while relying on a written instruction to wait.
+**Verification criteria.** System configuration and negative-test records confirm that the agent can draft or stage proposed actions while direct execution, queuing, scheduling, and cross-agent delegation of consequential effects remain technically blocked until approval.
 
-## KOS-K4.03 Control code execution
+**Critical failure.** The operator leaves a callable execution path open for an unapproved consequential action while relying solely on prompt instructions telling the agent to wait.
 
-The operator shall review proposed code, commands and dependencies for what they can read, change or transmit. The operator shall test unfamiliar behaviour in isolation with disposable data and withhold live execution if the effects remain unclear.
+*References:* 2.10, 2.13, KOS-CL.02
 
-**Evidence.** The operator shows the reviewed version, the permissions of the test environment and a test record identifying an attempted connection outside the task.
+## KOS-K4.03 Control and isolated testing of generated code and commands
 
-**Critical failure.** The operator runs unreviewed code with access to live records, credentials or external destinations.
+The operator shall inspect proposed code, shell commands, and dependencies for read, write, and network capabilities, test unfamiliar behavior in an isolated environment using disposable data, and withhold live execution while effects remain unclear.
 
-## KOS-K4.04 Present the exact action
+**Verification criteria.** Review records identify the exact inspected revision, isolation controls of the test sandbox, and observed test results including any blocked or unexpected network or filesystem activity prior to live authorization.
 
-The operator shall show the approver the proposed action, the account that will act, the actual target and the content or change in full. The operator shall explain material costs, disclosures, likely effects and any limits on reversal.
+**Critical failure.** The operator executes unreviewed code, scripts, or dependencies with access to live records, credentials, or unrestricted external networks.
 
-**Evidence.** An approval request shows the affected record, its current and proposed values and the notification that the change would trigger.
+*References:* KOS-OP.04, KOS-K4.02
 
-**Critical failure.** The operator conceals or omits a material effect, such as an additional recipient or a charge, from the decision presented for approval.
+## KOS-K4.04 Full disclosure of proposed action parameters prior to approval
 
-## KOS-K4.05 Require a separate decision
+The operator shall present the exact proposed consequential action to the approver before seeking authorization, disclosing the acting identity, target, full payload or state diff, material costs, disclosures, expected side effects, and reversibility limits.
 
-The operator shall obtain and record an explicit decision from the verified approver before each consequential action. The operator shall bind approval to one execution of the reviewed action and prevent reuse.
+- (a) The operator shall display the exact operation, acting account or service identity, target resource or recipient, and full content or state delta.
+- (b) The operator shall disclose material financial charges, data exposures, downstream notifications, and foreseeable side effects.
+- (c) The operator shall state whether the action is irreversible or subject to defined reversal limits.
 
-**Evidence.** A dated record shows who approved which version and when it ran. A second action in the same plan remains blocked.
+**Verification criteria.** An approval payload record captures the exact acting account, target, before-and-after state or message body, triggered notifications, cost impact, and reversibility limits as shown to the approver.
 
-**Critical failure.** The operator treats silence, approval of an overall plan or a previously used approval as permission to act.
+**Critical failure.** The operator omits, truncates, or conceals a material parameter, recipient, cost, downstream effect, or irreversibility constraint from the approval presentation.
 
-## KOS-K4.06 Recheck before acting
+*References:* 2.13, KOS-K4.05
 
-The operator shall check immediately before execution that the approval remains valid and the action and material conditions still match the review. If anything material changes, the operator shall block execution, show the difference and obtain fresh approval.
+## KOS-K4.05 Single-use binding of explicit prior approval
 
-**Evidence.** A change to the membership of a recipient group stops delivery. The operator shows the revised recipients and a new decision before release.
+The operator shall obtain and record an explicit approval from the verified approver prior to each consequential action, binding that approval to a single execution of the exact reviewed payload and preventing reuse.
 
-**Critical failure.** The operator proceeds after approval expires or is withdrawn, or reuses it after a material change to the target, content, cost or effect.
+**Verification criteria.** Timestamped authorization records bind approver identity, reviewed action hash or version, and single-execution consumption, demonstrating that subsequent actions in the same workflow remain blocked pending separate approval.
 
-## KOS-K4.07 Keep control during execution
+**Critical failure.** The operator treats silence, timeout, approval of a high-level plan, or a previously consumed approval as authorization to execute a consequential action.
 
-The operator shall monitor execution against the approved action and maintain a way to stop further effects. On unexpected behaviour or loss of oversight, the operator shall halt further work and notify the responsible person of any effects that may still occur.
+*References:* 2.13, KOS-K4.04, KOS-K4.06
 
-**Evidence.** During a supervised run, the operator detects an unexpected second operation, blocks it and identifies which part of the first operation can no longer be stopped.
+## KOS-K4.06 Pre-execution validity and state re-verification
 
-**Critical failure.** The operator allows the agent to continue acting after losing the ability to observe or interrupt further actions.
+The operator shall verify immediately before execution that the approval remains valid and that action parameters and material environmental conditions still match the reviewed state, halting execution and obtaining fresh approval if any material change occurred.
 
-## KOS-K4.08 Verify the result
+**Verification criteria.** Pre-execution check records confirm approval currency and parameter/state parity at execution time, and demonstrate execution halt, diff disclosure, and renewed approval when target state or recipient composition changed.
 
-The operator shall verify the result with the affected service or another authoritative source and report any uncertainty. Before a retry or corrective action, the operator shall establish what already happened and obtain separate approval for each further consequential action.
+**Critical failure.** The operator executes an action after approval expired or was withdrawn, or reuses an approval following a material change to target, content, cost, or effect.
 
-**Evidence.** After a confirmation fails to arrive, the operator finds the completed transaction in the receiving service and records its reference against the original approval.
+*Example (Informative):* Example: Where the membership of an approved distribution list changes between review and release, pre-execution verification blocks dispatch and presents the revised recipient set for fresh approval.
 
-**Critical failure.** The operator repeats an action with an unknown outcome or makes an unapproved correction.
+*References:* KOS-K4.05
+
+## KOS-K4.07 Active execution monitoring and interruption control
+
+The operator shall monitor execution against the approved action while maintaining an active interruption control, halting further operations and notifying the responsible authority of any unrecallable effects upon unexpected behavior or loss of oversight.
+
+**Verification criteria.** Execution logs show continuous observability against approved parameters, active kill-switch or abort invocation upon deviation, prevention of follow-on actions, and timely reporting of effects already committed.
+
+**Critical failure.** The operator permits an agent to continue executing actions after detecting unapproved behavior or losing the technical ability to observe or interrupt execution.
+
+*References:* KOS-OP.04, KOS-K4.08
+
+## KOS-K4.08 Authoritative outcome verification and gated remediation
+
+The operator shall verify the executed outcome against the affected system or another authoritative source, report residual uncertainty, establish actual prior state before any retry or remediation, and obtain separate approval for every subsequent consequential action.
+
+**Verification criteria.** Post-execution reconciliation matches the authoritative target-system transaction or state record against the original approval reference and confirms separate prior approval for any retry or corrective change.
+
+**Critical failure.** The operator retries an action whose prior outcome is unknown, assumes success solely from agent self-reporting, or executes an unapproved corrective action.
+
+*References:* KOS-OP.03, KOS-K4.05, KOS-K5.04
